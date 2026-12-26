@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1.0 泰坦 · 合成五阶段（跃击七伤破开荒 → 终局初期）</title>
+<meta name="description" content="流亡黯道 2 · 1.0 Conquerors of Wraeclast · 战士「泰坦」跃击七伤破开荒与猛击溢出余震构筑（Path of Evening「Slam Titan」）：将原站 Act 1 → Early Endgame 五个变体合成五阶段单页中文攻略，含硬阻断、逐件词缀、四层简中搜索正则与数据核验。">
+<style>
+:root{
+  --ground:#F4F1EA; --surface:#FFFFFF; --surface-2:#ECE6DA; --ink:#1F1B16; --ink-2:#433B31; --muted:#675E52; --line:#D9D0C0;
+  --accent:#955810; --accent-soft:#F5E6CF; --brass:#46607C; --brass-soft:#E1E8EF;
+  --ember:#A8321E; --ember-soft:#F7E0D9; --ok:#2E6E45; --ok-soft:#DCEEE2;
+  --plum:#6A4A86; --plum-soft:#ECE3F3;
+  --code-bg:#1E1A15; --code-ink:#EDE3D2;
+  --serif:"Noto Serif SC","Source Han Serif SC","Source Han Serif CN","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
+  --mono:"Cascadia Mono","JetBrains Mono","SF Mono",Consolas,"Microsoft YaHei Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#15130F; --surface:#1D1A15; --surface-2:#27231C; --ink:#EEE7DB; --ink-2:#D3C9B8; --muted:#A69B88; --line:#3A342B;
+    --accent:#E3A457; --accent-soft:#3A2A15; --brass:#9FB5CE; --brass-soft:#212A35;
+    --ember:#F08C74; --ember-soft:#3D1F18; --ok:#74C293; --ok-soft:#173022;
+    --plum:#C6AAE2; --plum-soft:#2D2438;
+    --code-bg:#0F0D0A; --code-ink:#EADFCB;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#15130F; --surface:#1D1A15; --surface-2:#27231C; --ink:#EEE7DB; --ink-2:#D3C9B8; --muted:#A69B88; --line:#3A342B;
+  --accent:#E3A457; --accent-soft:#3A2A15; --brass:#9FB5CE; --brass-soft:#212A35;
+  --ember:#F08C74; --ember-soft:#3D1F18; --ok:#74C293; --ok-soft:#173022;
+  --plum:#C6AAE2; --plum-soft:#2D2438;
+  --code-bg:#0F0D0A; --code-ink:#EADFCB;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.75 var(--sans);padding-inline:16px;padding-block:0 72px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.page{max-width:1260px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr);column-gap:44px}
+@media (min-width:1100px){.page{grid-template-columns:196px minmax(0,1fr)}}
+
+/* hero */
+.hero{grid-column:1/-1;padding-block:34px 24px;border-bottom:1px solid var(--line);display:grid;gap:16px}
+.topbar{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.topbar a{color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--brass);text-transform:uppercase}
+.title-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.coin{width:52px;height:52px;flex:none}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.85rem,4.2vw,2.7rem);line-height:1.15;margin:0;text-wrap:balance}
+h1 .en{display:block;font-family:var(--sans);font-weight:400;font-size:.42em;letter-spacing:.02em;color:var(--muted);margin-top:6px}
+.lede{font-size:1.02rem;color:var(--ink-2);max-width:76ch;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink-2);font-weight:600}
+.theme-btn{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:3px 12px;cursor:pointer}
+
+/* stage strip (5 stages) */
+.stages{list-style:none;margin:0;padding:0;max-width:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.stages li{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 13px;position:relative;display:grid;gap:4px;align-content:start}
+.stages li + li::before{content:"→";position:absolute;left:-11px;top:50%;transform:translate(-50%,-50%);color:var(--accent);font-size:14px;background:var(--ground);line-height:1;padding:2px 0}
+.stages .n{font-family:var(--mono);font-size:12px;color:var(--brass);letter-spacing:.06em}
+.stages b{font-family:var(--serif);font-size:1.06rem;line-height:1.3}
+.stages .lv{font-variant-numeric:tabular-nums;font-size:12.5px;color:var(--ink-2)}
+.stages .gate{font-size:12px;color:var(--muted);line-height:1.5}
+.stages a{position:absolute;inset:0;border-radius:12px}
+.stages a:hover{box-shadow:0 0 0 2px var(--accent) inset}
+@media (max-width:1020px){.stages{grid-template-columns:repeat(2,minmax(0,1fr))}.stages li::before{display:none}}
+@media (max-width:480px){.stages{grid-template-columns:minmax(0,1fr)}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12.5px;color:var(--muted);align-items:center}
+
+/* toc */
+.toc{padding-block:22px 0;font-size:13px}
+.toc summary{cursor:pointer;color:var(--muted);letter-spacing:.06em;font-size:12px;list-style:none}
+.toc summary::-webkit-details-marker{display:none}
+.toc ol{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:2px}
+.toc a{display:flex;gap:8px;padding:3px 8px;border-radius:6px;color:var(--ink-2);text-decoration:none}
+.toc a:hover{background:var(--surface-2)}
+.toc a span{font-family:var(--mono);color:var(--brass);min-width:1.6em;text-align:right;font-variant-numeric:tabular-nums}
+@media (min-width:1100px){.toc{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow:auto}}
+@media (max-width:1099px){.toc{border-bottom:1px solid var(--line);padding-bottom:14px}.toc ol{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
+
+/* content */
+main{min-width:0;max-width:980px}
+section{padding-block:34px 10px;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+h2{font-family:var(--serif);font-size:1.5rem;line-height:1.3;margin:0 0 14px;text-wrap:balance;display:flex;gap:12px;align-items:baseline}
+h2 .no{font-family:var(--mono);font-size:.72rem;font-weight:600;color:var(--brass);border:1px solid currentColor;border-radius:999px;padding:0 8px;line-height:1.7;flex:none;position:relative;top:-3px}
+h3{font-size:1.04rem;margin:26px 0 8px;line-height:1.45;text-wrap:balance}
+h4{font-size:.95rem;margin:16px 0 6px}
+p{margin:0 0 12px;max-width:74ch}
+ul,ol{margin:0 0 12px;padding-left:1.4em;max-width:78ch}
+li{margin:3px 0}
+.en{color:var(--muted);font-size:.86em;font-weight:400}
+.small{font-size:13px;color:var(--muted)}
+code,.mono{font-family:var(--mono);font-size:.88em;overflow-wrap:anywhere}
+.num{font-variant-numeric:tabular-nums}
+
+/* chips */
+.chip{display:inline-block;font-size:11.5px;line-height:1.5;padding:0 7px;border-radius:999px;white-space:nowrap;vertical-align:1px;font-weight:600}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.tmp{background:var(--brass-soft);color:var(--brass)}
+.chip.bad{background:var(--ember-soft);color:var(--ember)}
+.chip.na{background:var(--surface-2);color:var(--muted)}
+.chip.must{background:var(--ember);color:var(--surface)}
+.chip.add{background:var(--ok-soft);color:var(--ok)}
+.chip.del{background:var(--ember-soft);color:var(--ember)}
+.chip.chg{background:var(--accent-soft);color:var(--accent)}
+.chip.kind{background:var(--surface-2);color:var(--ink-2)}
+.src{display:inline-block;font-family:var(--mono);font-size:10.5px;font-weight:700;line-height:1.45;min-width:1.55em;text-align:center;padding:0 4px;border-radius:4px;vertical-align:1px;margin-left:3px}
+.src.f{background:var(--accent-soft);color:var(--accent)}
+.src.c{background:var(--plum-soft);color:var(--plum)}
+.src.s{background:var(--brass-soft);color:var(--brass)}
+.src.db{background:var(--ok-soft);color:var(--ok)}
+
+/* callouts */
+.callout{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:14px 16px;margin:14px 0}
+.callout p:last-child,.callout ul:last-child,.callout ol:last-child{margin-bottom:0}
+.callout .lab{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:4px}
+.callout.warn{background:var(--ember-soft);border-color:transparent}
+.callout.warn .lab{color:var(--ember)}
+.callout.key{background:var(--accent-soft);border-color:transparent}
+.callout.key .lab{color:var(--accent)}
+.callout.note .lab{color:var(--brass)}
+
+/* evolution */
+.evo{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:16px 0;overflow:hidden;scroll-margin-top:12px}
+.evo-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:12px 16px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.evo-head h3{margin:0;font-family:var(--serif);font-size:1.12rem}
+.evo-head span{font-size:12.5px;color:var(--muted)}
+.evo ol{margin:0;padding:10px 16px 12px 2.4em;max-width:none;display:grid;gap:7px}
+.evo li{margin:0;font-size:14px;line-height:1.65}
+.evo li .chip.kind{margin-right:4px}
+.evo .exit{margin:0;padding:10px 16px 12px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--ink-2);max-width:none}
+.evo .exit b{color:var(--accent)}
+
+/* chain */
+.chain{list-style:none;padding:0;margin:14px 0 18px;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;max-width:none}
+.chain li{margin:0}
+.chain .step{flex:1 1 150px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:13.5px;line-height:1.55}
+.chain .step b{display:block;font-size:14.5px;margin-bottom:3px;color:var(--ink)}
+.chain .step b.src{display:inline-block;font-size:10.5px;margin-bottom:0}
+.chain .step.hot{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.chain .arr{flex:none;align-self:center;color:var(--accent);font-size:18px}
+@media (max-width:700px){.chain{flex-direction:column}.chain .step{flex:none}.chain .arr{transform:rotate(90deg);align-self:flex-start;margin-left:18px}}
+
+/* tables */
+.scroll{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:8px 11px;border-bottom:1px solid var(--line)}
+tr:last-child td,tr:last-child th{border-bottom:0}
+thead th{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;background:var(--surface-2);white-space:nowrap}
+tbody th{font-weight:600;background:var(--surface-2);font-size:13px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .en,th .en{display:block}
+.tight td{padding-block:6px}
+.stage-tbl td{min-width:148px}
+@media (max-width:700px){.scroll > table{min-width:620px}.scroll > table.tight{min-width:520px}}
+.stage-tbl td.dim{color:var(--muted)}
+.tick{font-family:var(--mono);color:var(--ok);font-weight:700}
+.x{font-family:var(--mono);color:var(--ember);font-weight:700}
+.w-min{white-space:nowrap}
+
+/* slot cards */
+.slots{display:grid;gap:14px;margin:14px 0}
+.slot{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.slot-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.slot-head h4{margin:0;font-size:1rem}
+.slot-head .req{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.slot-body{padding:4px 16px 12px}
+.slot-body table{font-size:13px}
+.slot-body th,.slot-body td{padding-inline:8px 10px}
+.slot-body .scroll{margin:8px 0 10px}
+.slot-notes{font-size:13.5px}
+.slot-notes p{margin-bottom:6px}
+.tier{font-size:12px;color:var(--muted)}
+
+/* regex */
+.rx{border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:14px 0;background:var(--surface)}
+.rx-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.rx-head b{font-size:14.5px}
+.rx-head .range{font-size:12.5px;color:var(--muted)}
+.rx-head .copy{margin-left:auto}
+.copy{font:inherit;font-size:12px;border:1px solid var(--accent);color:var(--accent);background:transparent;border-radius:999px;padding:2px 12px;cursor:pointer}
+.copy:hover{background:var(--accent-soft)}
+.rx pre{margin:0;padding:12px 14px;background:var(--code-bg);color:var(--code-ink);font-family:var(--mono);font-size:13.5px;line-height:1.6;white-space:pre-wrap;word-break:break-all}
+.rx .rx-body{padding:4px 14px 10px}
+.rx .rx-body p{font-size:13.5px;margin:8px 0}
+
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:12px 0}
+.split > div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.split h4{margin:0 0 6px}
+.split ul{margin:0;font-size:13.5px}
+
+footer{grid-column:1/-1;padding-block:28px 0;font-size:12.5px;color:var(--muted)}
+footer p{max-width:none}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <div class="topbar">
+    <a href="../index.html">全部构筑</a><span aria-hidden="true">/</span><a href="index.html">1.0 泰坦</a><span aria-hidden="true">/</span><span>合成五阶段</span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换浅色/深色">主题：跟随系统</button>
+  </div>
+  <div class="eyebrow">PoE2 1.0 · Conquerors of Wraeclast · 战士 Warrior · 泰坦 Titan · 原站前 5 变体五合一</div>
+  <div class="title-row">
+    <svg class="coin" viewBox="0 0 52 52" aria-hidden="true">
+      <circle cx="26" cy="26" r="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+      <circle cx="26" cy="26" r="18.5" fill="none" stroke="var(--accent)" stroke-width=".8" stroke-dasharray="1.5 2.5"/>
+      <rect x="15" y="13" width="22" height="9" rx="2" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="1.6"/>
+      <path d="M26 22v12" stroke="var(--brass)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M12 38l6-3 4 3 4-4 4 4 4-3 6 3" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>泰坦 · 合成五阶段<span class="en">1.0 Path of Evening “Slam Titan” — Act 1 → Act 2（跃击七伤破）→ Early Endgame</span></h1>
+  </div>
+  <p class="lede">以<b>剧情开荒手感</b>为核心的 1.0 泰坦五合一攻略：第 1 幕用轰动猛击接七伤破，第 2 幕切入<b>跃击 + 陨坑 + 七伤破</b>的跳炸连招，第 3–6 幕用奔踏与诸天之锤提速同时保留跃击翻地形与七伤破补炸，最终在终局初期以先祖神威 + 战争铁拳 III + 大地震击 + 庞然大锤完成成型。1.0 删除重晕破甲后，伤害引擎全面转向<b>溢出余震几率（Surpassing Aftershock）</b>，无需洗点、零核心传奇起步。</p>
+  <ol class="stages" aria-label="五个阶段">
+    <li><span class="n">① Act 1</span><b>轰动 + 七伤破</b><span class="lv">约 1–16 级 · 第 1 幕</span><span class="gate">伐采巨棍；轰动猛击第一段 → 七伤破；巨狼猛扑赶路</span><a href="#st1" aria-label="跳到阶段一"></a></li>
+    <li><span class="n">② Act 2</span><b>跃击 + 七伤破</b><span class="lv">约 16–28 级 · 第 2 幕</span><span class="gate">跃击（7）+ 陨坑；锻造之锤（9）；1 升华裂地之灵 35%</span><a href="#st2" aria-label="跳到阶段二"></a></li>
+    <li><span class="n">③ Act 3</span><b>奔踏 · 留跃击</b><span class="lv">约 28–45 级 · 第 3 幕</span><span class="gate">奔踏（等阶 11 / 41 级）；60 精魂；2 升华换雄伟英姿</span><a href="#st3" aria-label="跳到阶段三"></a></li>
+    <li><span class="n">④ Act 4+</span><b>诸天锤 + 进图</b><span class="lv">约 45–75 级 · 4–6 幕→进图</span><span class="gate">诸天之锤（52 级）；紧急时刻（90 魂）；祭血术；3 升华补裂地</span><a href="#st4" aria-label="跳到阶段四"></a></li>
+    <li><span class="n">⑤ 终局初期</span><b>先祖 + 大地震击</b><span class="lv">约 75–90 级 · Early Endgame</span><span class="gate">4 升华先祖神威 + 战争铁拳 III；庞然大锤 77 级 / 163 力</span><a href="#st5" aria-label="跳到阶段五"></a></li>
+  </ol>
+  <div class="legend">
+    <span>来源标记：</span>
+    <span><b class="src f">原</b> 原站（1.0 数据与正文）</span>
+    <span><b class="src c">评</b> 原站评论区</span>
+    <span><b class="src s">合</b> 本页取舍或推算</span>
+    <span><b class="src db">库</b> poe2db `/cn/` 核验</span>
+  </div>
+  <div class="meta">
+    <span>原站：<a href="https://mobalytics.gg/poe-2/builds/slam-warrior-leveling-build" target="_blank" rel="noopener">Slam Titan (Leveling &amp; Endgame)</a> · 作者 <b>Path of Evening</b> · <b>1.0 CoW</b> · 2026-12-25 更新 · 1.1K 收藏</span>
+    <span>PoB：<a href="https://pobb.in/9zqaQAjARnQu" target="_blank" rel="noopener">pobb.in/9zqaQAjARnQu</a></span>
+    <span>本页合成：<b>2026-12-26</b>（五合一：不含 Endgame 大后期档）</span>
+  </div>
+</header>
+
+<nav class="toc" aria-label="目录">
+  <details open>
+    <summary>目录</summary>
+    <ol>
+      <li><a href="#s1"><span>1</span>底层逻辑</a></li>
+      <li><a href="#s2"><span>2</span>硬阻断与换装时机</a></li>
+      <li><a href="#s3"><span>3</span>升华节点</a></li>
+      <li><a href="#s4"><span>4</span>技能宝石配置</a></li>
+      <li><a href="#s5"><span>5</span>操作循环</a></li>
+      <li><a href="#s6"><span>6</span>属性达标值</a></li>
+      <li><a href="#s7"><span>7</span>装备与词缀</a></li>
+      <li><a href="#s8"><span>8</span>天赋树核心节点</a></li>
+      <li><a href="#s9"><span>9</span>珠宝</a></li>
+      <li><a href="#s10"><span>10</span>搜索正则</a></li>
+      <li><a href="#s11"><span>11</span>作者答疑与坑</a></li>
+      <li><a href="#s12"><span>12</span>与其他变体的差异</a></li>
+      <li><a href="#s13"><span>13</span>术语对照表</a></li>
+      <li><a href="#s14"><span>14</span>数据核验</a></li>
+    </ol>
+  </details>
+</nav>
+
+<main>
+
+<!-- ============ 1 ============ -->
+<section id="s1">
+  <h2><span class="no">1</span>底层逻辑</h2>
+  <p>整套构筑围绕一条清晰的<b>开荒 → 终局无缝接力链</b>运转：前四阶段（整个 1–6 幕剧情）靠<b>跃击 / 轰动猛击打晕眩准备 → 七伤破引爆清屏</b>把近战最难熬的前摇和腿短痛点一次解决；中后期借 1.0 新机制<b>溢出余震几率（Surpassing Chance）</b>与泰坦升华<b>先祖神威</b>把每次猛击拆成多段爆发<b class="src f">原</b><b class="src db">库</b>。</p>
+  <ol class="chain">
+    <li class="step hot"><b>①–② 跳炸引擎</b>轰动猛击（1 幕）→ <b>跃击 + 陨坑（2 幕）</b>进怪堆打成“准备晕眩” → <b>七伤破</b>秒炸整屏并触发冲击震波<b class="src f">原</b></li>
+    <li class="arr" aria-hidden="true">→</li>
+    <li class="step"><b>③–④ 奔踏提速</b>41 级奔踏接管推图，跃击留作翻地形、七伤破继续补炸；52 级重晕攒 20 荣耀放<b>诸天之锤</b>收首领<b class="src f">原</b><b class="src db">库</b></li>
+    <li class="arr" aria-hidden="true">→</li>
+    <li class="step hot"><b>1.0 溢出余震</b>每满 100% 必多震 1 次：裂地之灵 35% + 余震 II 35% + 撕裂大地 20% + 巨兽 10% + 爪锤 10% + 冲击之力 5% + 小点（受雄伟英姿 +50% 放大）<b class="src f">原</b><b class="src db">库</b></li>
+    <li class="arr" aria-hidden="true">→</li>
+    <li class="step"><b>⑤ 先祖 × 铁拳 III</b>区域 80 第 4 次升华拿<b>先祖神威</b>，每第二个猛击获先祖加持，<b>战争铁拳 III</b>翻倍其加成，大地震击补远程爆发<b class="src f">原</b><b class="src db">库</b></li>
+  </ol>
+  <ul>
+    <li><b>1.0 重大机制更替（放弃破甲）</b>：GGG 在 1.0 重做了「碎裂痛击（Shattering Blow）」，删掉了重度晕眩时的粉碎护甲。作者在 12 月 23 日更新中直接放弃全部破甲节点（碎裂痛击、破甲、熔岩者的馈赠）与依赖破甲叠层的「装甲回收」，改堆 <b>&gt;200% 溢出余震几率</b>（作者口径：主树 &gt;140% + 裂地之灵/余震 II），并把第 3 个精魂槽换成<b>紧急时刻（Time of Need）</b><b class="src f">原</b>。</li>
+    <li><b>溢出几率（Surpassing Chance）怎么算</b>：普通几率上限 100%，溢出几率可突破 100%——每满 100% 必定多触发 1 次余震，余数单独判定额外一次（如 215% = 必震 2 次 + 15% 再震第 3 次），每次余震与初始冲击同伤害、同范围<b class="src db">库</b>。</li>
+    <li><b>防御 = 纯护甲 + 元素护甲转化 + 祭血术 + 紧急时刻</b>：刚毅金属（胸甲护甲 +80%）、辉光之钢、全副武装、钢化防御与棱彩卫士（+45% 护甲作用于元素伤害），配合全身每件防具的「护甲同样作用于元素伤害」词缀抗住元素直伤；④ 起切<b>祭血术（Blood Magic）</b>彻底忘掉蓝耗，靠紧急时刻周期回血+解异常、冷酷无情秒回、左戒物理生命偷取与终极生命药剂兜底<b class="src f">原</b><b class="src db">库</b>。</li>
+  </ul>
+  <div class="callout key"><span class="lab">剧情手感一句话</span><p>第 1–2 幕的核心只有两件事：<b>每升 1 级刷一把物理白字更高的双手锤</b>，以及练熟「轰动猛击第一段 / 跃击落地 → 秒接七伤破」的 1-2 节奏。只要锤子不掉档，1–6 幕几乎一路平推。</p></div>
+</section>
+
+<!-- ============ 2 ============ -->
+<section id="s2">
+  <h2><span class="no">2</span>硬阻断与换装时机</h2>
+  <p>本构筑属于<b>无单件传奇硬阻断</b>的纯稀有装体系，原站标注“适合首发与单人自给”<b class="src f">原</b>。五个阶段的边界全部由<b>技能宝石等阶、升华试炼区域等级、武器底材力量线</b>决定，不要按角色等级平均切。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>门槛</th><th>类型</th><th>需求 / 掉落</th><th>从哪来</th><th>卡住什么</th><th>解开之后</th></tr></thead>
+    <tbody>
+      <tr><td><b>跃击 + 陨坑</b><span class="en">Leap Slam · Crater</span></td><td>技能等阶 7 / 辅助等阶 2</td><td class="num">宝石 7 级：角色 22 级 · 41 力<br>陨坑：物品等级 16</td><td>第 2 幕掉落未切割技能/辅助宝石</td><td>之前只能用轰动猛击起手，腿较短</td><td><b>② 核心跳炸循环成立</b>：位移 + 铺裂缝 + 接七伤破<b class="src f">原</b></td></tr>
+      <tr><td><b>第 1 次升华</b><span class="en">裂地之灵</span></td><td>升华 · 2 点</td><td class="num">区域 22 试炼</td><td>第 2 幕丝克玛试炼</td><td>猛击没有额外溢出余震</td><td>获得 35% 溢出余震几率<b class="src f">原</b><b class="src db">库</b></td></tr>
+      <tr><td><b>第 2 次升华</b><span class="en">雄伟英姿</span></td><td>升华 · 4 点</td><td class="num">区域 38 试炼</td><td>混沌试炼 / 丝克玛 2 层</td><td>小点加成未放大</td><td>退裂地之灵，点雄伟英姿（小点效果 +50%）<b class="src f">原</b></td></tr>
+      <tr><td><b>奔踏</b><span class="en">Stampede</span></td><td>技能宝石 · 等阶 11</td><td class="num">宝石 11 级：角色 41 级 · 74 力</td><td>等阶 11 未切割技能宝石</td><td>之前靠跃击+七伤破清图</td><td><b>③ 清图提速</b>，跃击退居翻地形<b class="src f">原</b></td></tr>
+      <tr><td><b>诸天之锤</b><span class="en">Hammer of the Gods</span></td><td>技能宝石 · 等阶 13</td><td class="num">宝石 13 级：角色 52 级 · 92 力</td><td>第 4 幕哈特林船长任务含 13 级宝石<b class="src f">原</b></td><td>首领大爆发缺口</td><td><b>④ 核心爆发上线</b>（需重晕攒 20 荣耀）<b class="src f">原</b></td></tr>
+      <tr><td><b>紧急时刻 + 祭血术</b><span class="en">Time of Need · Blood Magic</span></td><td>精魂等阶 8 / 关键石</td><td class="num">90 精魂（任务共给 100）</td><td>精魂宝石等阶 8 + 第 4–6 幕主树</td><td>切祭血术前不能缺回复与异常解除</td><td>魔力归零改耗血，三精魂全开、无视诅咒与异常<b class="src f">原</b><b class="src db">库</b></td></tr>
+      <tr><td><b>第 3 次升华</b><span class="en">补回裂地之灵</span></td><td>升华 · 6 点</td><td class="num">区域 60 试炼</td><td>间章首领埃尔扎拉首杀必掉巨灵之币<b class="src db">库</b></td><td>4 点时雄伟英姿与裂地之灵无法共存</td><td>两个核心同时在线，溢出余震质变</td></tr>
+      <tr><td><b>65 级底材</b></td><td>过渡装备</td><td class="num">65 级 · 鞋子猎豹的（30% 移速）</td><td>掉落 / 市集低价淘</td><td>抗性与移速不达标进图暴毙</td><td>稳刷前中期异界</td></tr>
+      <tr><td><b>庞然大锤</b><span class="en">Massive Greathammer</span></td><td>武器底材</td><td class="num">需求 77 级 · <b>163 力量</b></td><td>掉落 / 交易</td><td>基础物理 109–147，力量不够戴不上</td><td><b>⑤ 武器成型</b>；全构筑最高属性硬门槛<b class="src db">库</b></td></tr>
+      <tr><td><b>第 4 次升华 → 先祖神威</b><span class="en">Ancestral Empowerment</span></td><td>升华 · 8 点</td><td class="num">区域 80 试炼</td><td>丝克玛 4 层 / 混沌 10 关</td><td>没有它，战争铁拳 III 每 14 秒才触发一次</td><td><b>④ → ⑤ 界线</b>：全猛击换战争铁拳 III、大地震击上线<b class="src f">原</b></td></tr>
+      <tr><td><b>乌崔德的出走</b><span class="en">Uhtred's Exodus</span></td><td>血统辅助</td><td class="num"><b>需求 65 级</b> · <b>掉落 52 级</b></td><td>欧罗什，堕落之源（终局首领）<b class="src db">库</b></td><td>非刚需；插压迫气场白嫖 +3 级</td><td>⑤ 锦上添花，买不起前空着即可<b class="src s">合</b></td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>猛击技能宝石等级与角色门槛速查</h3>
+  <div class="scroll"><table class="tight">
+    <thead><tr><th>宝石等级</th><td class="n">7</td><td class="n">9</td><td class="n">11</td><td class="n">13</td><td class="n">15</td><td class="n">17</td><td class="n">19</td><td class="n">20</td></tr></thead>
+    <tbody>
+      <tr><th>角色等级 ≥</th><td class="n">22</td><td class="n">31</td><td class="n">41</td><td class="n">52</td><td class="n">64</td><td class="n">72</td><td class="n">84</td><td class="n">90</td></tr>
+      <tr><th>力量需求</th><td class="n">41</td><td class="n">57</td><td class="n">74</td><td class="n">92</td><td class="n">113</td><td class="n">126</td><td class="n">147</td><td class="n">157</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="evo" id="st1">
+    <div class="evo-head"><h3>① Act 1 · 起步：轰动猛击 + 七伤破</h3><span>约 1–16 级 · 主树 18 点 · 升华 0 · 精魂 30</span></div>
+    <ol>
+      <li><span class="chip kind">装备</span>作者原话：战役别管防具与首饰，拿一把物理伤害最高的双手锤（起手<b>伐采巨棍</b>，追「物理伤害提高 + 附加物理伤害」）就去砸<b class="src f">原</b>；副手/背包备一把<b>魔符（Talisman）</b>才能放巨狼猛扑赶路<b class="src f">原</b><b class="src db">库</b>。</li>
+      <li><span class="chip kind">宝石</span><b>轰动猛击</b>（战争铁拳 I · 火焰协调）、<b>七伤破</b>（冲击震波 · 范围扩大 I）、<b>震地</b>（首领脚下放）、<b>炽焰战吼</b>（冷酷）、<b>灰烬之捷</b>（Lv 4，30 精魂）、<b>巨狼猛扑</b>（Lv 3 · 虹吸印记 I）<b class="src f">原</b>。</li>
+      <li><span class="chip kind">天赋</span>直奔 5 个开荒核心大点：<b>凶残 → 刚毅金属 → 冷酷无情 → 碾碎 → 燃烧打击</b><b class="src f">原</b>。</li>
+      <li><span class="chip kind">手感</span>轰动猛击第一段砸出“准备晕眩”后，<b>立刻按七伤破取消第二段后摇</b>，直接炸清整群怪；第 1 幕首领战如觉得伤害慢，可临时用完美一击或震地补刀（原站宝石表未单列完美一击）<b class="src f">原</b>。</li>
+    </ol>
+    <p class="exit">进入 ② 的信号：<b>进入第 2 幕、换 16 级镶钉巨棍，并拿到等阶 7 宝石切出跃击</b>。</p>
+  </div>
+
+  <div class="evo" id="st2">
+    <div class="evo-head"><h3>② Act 2 · 核心手感成型：跃击 + 陨坑 + 七伤破</h3><span>约 16–28 级 · 主树 39 点 · 升华 2 · 精魂 30</span></div>
+    <ol>
+      <li><span class="chip kind">宝石</span><span class="chip add">增</span><b>跃击</b>（Lv 7：火焰协调 · 陨坑 · 战争铁拳 I）接管日常清图，落地铺 3 道火焰裂缝并把怪打成准备晕眩，秒接<b>七伤破</b>炸屏<b class="src f">原</b><b class="src db">库</b>。</li>
+      <li><span class="chip kind">宝石</span><span class="chip add">增</span><b>锻造之锤</b>（Lv 9：战争铁拳 I · 火焰协调 · 元素军械 II）打首领；炽焰战吼加<b>愤怒战吼</b>；灰烬之捷加范围扩大 I + 火焰协调；轰动猛击保留引爆裂缝<b class="src f">原</b>。</li>
+      <li><span class="chip kind">升华</span>第 1 次试炼（区域 22，第 2 幕丝克玛试炼）：猛击效果范围 → <b>裂地之灵</b>（1.0 加强至 <b>35% 溢出余震几率</b>）<b class="src f">原</b><b class="src db">库</b>。</li>
+      <li><span class="chip kind">天赋</span>补 5 个大点：回荡冲击、余震、倾力裁决、震荡波、屠戮之械<b class="src f">原</b>。</li>
+      <li><span class="chip kind">装备 · 任务</span>换 16 级<b>镶钉巨棍</b>（继续只追物理 % + 附加物理）；第 2 幕巨人之谷选<b>护符充能获得</b>；首领加曼拉主闪电伤害，随手补点电抗<b class="src f">原</b><b class="src s">合</b>。</li>
+    </ol>
+    <p class="exit">进入 ③ 的信号：<b>28 级换神殿巨锤、38 级打完第 2 次试炼、41 级拿到等阶 11 奔踏</b>。</p>
+  </div>
+
+  <div class="evo" id="st3">
+    <div class="evo-head"><h3>③ Act 3 · 奔踏上线，保留跃击 + 七伤破</h3><span>约 28–45 级 · 主树 56 点 · 升华 4 · 精魂 60</span></div>
+    <ol>
+      <li><span class="chip kind">宝石</span><span class="chip add">增</span><b>奔踏</b>（Lv 11：战争铁拳 II · 动量 · 余震 I）接管平地推图（注意 1.0 已去掉攻速辅助，先用动量吃冲锋 2 米后 40% 总增）；<b>跃击</b>升级战争铁拳 II 留作翻越地形与补裂缝；<b>七伤破</b>升至 Lv 9 挂冲击震波 + 范围扩大 II；<span class="chip del">删</span>轰动猛击<b class="src f">原</b>。</li>
+      <li><span class="chip kind">精魂</span><span class="chip add">增</span>打完第 3 幕伊格纳杜克拿到第 2 笔 +30 精魂（合计 60），开<b>压迫气场</b>（30 精魂）大幅压低敌人晕眩阈值<b class="src f">原</b><b class="src db">库</b>。</li>
+      <li><span class="chip kind">升华</span><span class="chip chg">改</span>第 2 次试炼（区域 38）：原站 Act 3 <b>用金币退掉裂地之灵 2 点</b>，改点 力量 → <b>巨人神力</b> → 力量 → <b>雄伟英姿</b>（小型天赋效果 +50%）<b class="src f">原</b>。</li>
+      <li><span class="chip kind">天赋 · 任务</span>补<b>撕裂大地（1.0 加强至 20% 溢出余震）</b>、迎头痛击、辉光之钢；第 3 幕蛇毒地窟选<b>晕眩阈值 +25%</b>；主手换 28 级<b>神殿巨锤</b><b class="src f">原</b>。</li>
+    </ol>
+    <p class="exit">进入 ④ 的信号：<b>45 级换蛇纹大锤，52 级拿等阶 13 宝石切出诸天之锤</b>。</p>
+  </div>
+
+  <div class="evo" id="st4">
+    <div class="evo-head"><h3>④ Act 4+ · 第 4–6 幕与 65 级进图</h3><span>约 45–75 级 · 主树 88 点 · 升华 6 · 精魂 90</span></div>
+    <ol>
+      <li><span class="chip kind">宝石</span><span class="chip add">增</span>52 级开<b>诸天之锤</b>（Lv 13：沉重挥舞 · 余震 II · 势大力沉 · 战争铁拳 II），靠重度晕眩攒 20 荣耀砸首领；奔踏的动量先换成<b>沉重挥舞</b>、余震 I → 余震 II（1.0 攻速不再影响奔踏）<b class="src f">原</b>。</li>
+      <li><span class="chip kind">精魂</span><span class="chip add">增</span>拿到第 3 笔任务精魂后（合计 100），开 1.0 新替补<b>紧急时刻</b>（Lv 14，30 精魂，挂冷却回复 II）替代旧版装甲回收，周期回血 + 清诅咒与元素异常<b class="src f">原</b><b class="src db">库</b>。</li>
+      <li><span class="chip kind">天赋</span><span class="chip add">增</span>补 9 个核心节点：<b>祭血术</b>（关键石，改耗生命）、<b>棱彩卫士</b>（+30% 护甲作用于元素）、<b>引导之手</b>、<b>冲击之力</b>（+5% 溢出余震）、<b>震荡中心</b>、<b>巨兽</b>（+10% 溢出余震），以及 1.0 新增的<b>卑劣之击（Honourless）</b>、<b>爪锤（Clawed Hammer，+10% 溢出余震）</b>、<b>破防重击（Breaking Blows）</b><b class="src f">原</b>。</li>
+      <li><span class="chip kind">升华</span><span class="chip add">增</span>区域 60 第 3 次试炼：把<b>裂地之灵（35% 溢出余震）</b>补回来，雄伟英姿与裂地之灵正式共存<b class="src f">原</b>。</li>
+      <li><span class="chip kind">装备 · 任务</span>45 级换<b>蛇纹大锤</b>（固有 +20–40% 晕眩积蓄），60–65 级进图前花少量通货凑齐 <b>65 级双手锤 + 30% 移速鞋 + 满三抗护甲</b>（详见第 7 节推算表）；第 4 幕奖励选药剂回复、+5% 抗性试炼、+30% 护甲/闪避/护盾<b class="src f">原</b><b class="src s">合</b>。</li>
+    </ol>
+    <p class="exit">进入 ⑤ 的条件：<b>77 级且力量堆满 163 戴庞然大锤，并打通区域 80 第 4 次升华拿到先祖神威</b>。之前别提前买战争铁拳 III。</p>
+  </div>
+
+  <div class="evo" id="st5">
+    <div class="evo-head"><h3>⑤ Early Endgame · 终局初期成型</h3><span>约 75–90 级 · 主树 111 点 · 升华 8 · 精魂 90</span></div>
+    <ol>
+      <li><span class="chip kind">升华</span><span class="chip add">增</span>区域 80 第 4 次试炼：猛击效果范围 → <b>先祖神威</b>（每第二个猛击获先祖加持）<b class="src f">原</b>。</li>
+      <li><span class="chip kind">宝石</span><span class="chip chg">改</span>奔踏、锻造之锤、诸天之锤、大地震击、跃击<b>全部换战争铁拳 III</b>（先祖加持翻倍）；<span class="chip add">增</span><b>大地震击</b>（Lv 20：战争铁拳 III · 快速攻击 II · 余震 II · 势大力沉 · 沉重挥舞）远程点杀高危怪群；锻造之锤补<b>元素穿透 + 怒火锤炼 II</b>；压迫气场有预算就插<b>乌崔德的出走</b>（需求 65，+3 级）<b class="src f">原</b><b class="src db">库</b>。</li>
+      <li><span class="chip kind">宝石</span><span class="chip del">删</span><b>七伤破、巨狼猛扑</b>退场（跃击保留，换战争铁拳 III · 快速攻击 II · 余震 II · 范围扩大 I 兼顾位移与补伤害）<b class="src f">原</b>。</li>
+      <li><span class="chip kind">天赋</span><span class="chip add">增</span>补 5 个终局大点：<b>战斗迷神</b>（+8 怒火上限，喂怒火锤炼 II）、<b>钢化防御</b>、<b>引导传承</b>、<b>全副武装</b>、<b>经久不衰</b>（1.0 提前到本档）<b class="src f">原</b>。</li>
+      <li><span class="chip kind">装备</span>77 级换<b>庞然大锤</b>（163 力，+3 所有攻击技能，2× 高级钢铁符文）；全身换 65–75 级纯护甲稀有装（典范巨盔、华丽战铠、瓦尔护手、堡垒胫甲、+3 近战翠玉项链、双紫晶戒、三抗嵌板腰带）+ 传奇磐石咒符<b>为了乌托邦</b><b class="src f">原</b>。</li>
+    </ol>
+    <p class="exit">五合一终点状态：<b>全抗 75%、力量 ≥ 163、装备生命词缀合计约 1,220（不含天赋）、高护甲转元素减伤、溢出余震稳定双震以上</b>，可平滑速刷高阶异界，无需强追大后期高价血统与 80 级底材<b class="src s">合</b>。</p>
+  </div>
+
+  <div class="split">
+    <div>
+      <h4>剧情期（①–④）该花钱的</h4>
+      <ul>
+        <li>每 10–15 级换一把高白字物理双手锤（唯一硬通货）<b class="src f">原</b></li>
+        <li>第 2 幕后一双 15–25% 移速鞋，进图前换 30% 移速鞋<b class="src s">合</b></li>
+        <li>进图前用便宜三相戒与纯护甲底把三抗补到 75%<b class="src s">合</b></li>
+      </ul>
+    </div>
+    <div>
+      <h4>剧情期（①–④）千万别花的</h4>
+      <ul>
+        <li>原站 Act 1–4+ 装备栏里那套 61–75 级防具——那是占位数据<b class="src f">原</b><b class="src s">合</b></li>
+        <li>第 4 次升华前的战争铁拳 III（没先祖神威 14 秒才一次）<b class="src db">库</b></li>
+        <li>77 级前的天价锤子（⑤ 会整把换成庞然大锤）<b class="src s">合</b></li>
+        <li>大后期才用的血统辅助（泽佛伊、阿图鲁伊）与泉井之心珠宝<b class="src s">合</b></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 3 ============ -->
+<section id="s3">
+  <h2><span class="no">3</span>升华节点</h2>
+  <p>1.0 泰坦最关键的改动是<b>裂地之灵</b>从 25% 加强为 <b>35% 溢出几率</b>。原站实际取点顺序仍是经典的「先裂地 → 2 升华洗雄伟 → 3 升华补裂地 → 4 升华先祖神威」<b class="src f">原</b>。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>节点</th><th>1.0 效果（原站 / poe2db）</th><th class="n">① Act 1</th><th class="n">② Act 2</th><th class="n">③ Act 3</th><th class="n">④ Act 4+</th><th class="n">⑤ Early</th></tr></thead>
+    <tbody>
+      <tr><td><b>猛击效果范围</b><span class="en">Slam Area of Effect</span></td><td>猛击技能的效果范围提高 8%</td><td class="n">—</td><td class="n tick">✓</td><td class="n x">✗</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>裂地之灵</b><span class="en">Earthbreaker · 42275</span></td><td>你自己使用的猛击技能有 <b>35% 的溢出几率</b>造成一次余震</td><td class="n">—</td><td class="n tick">✓</td><td class="n x">✗</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>力量 ×2</b><span class="en">Strength</span></td><td>力量提高 4%（各）</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>巨人神力</b><span class="en">Colossal Capacity · 60634</span></td><td>携带一个箱子，附加 20 个物品栏位（必经路点）</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>雄伟英姿</b><span class="en">Hulking Form · 30115</span></td><td>小型天赋效果提高 50%（整树护甲/范围/余震小点全部放大）</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>猛击效果范围</b><span class="en">Slam Area of Effect</span></td><td>猛击技能的效果范围提高 8%</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td></tr>
+      <tr><td><b>先祖神威</b><span class="en">Ancestral Empowerment · 3762</span></td><td>你自己使用的每第二个猛击技能获得先祖加持（伤害总增 30%、范围总增 25%）</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td></tr>
+      <tr><td>升华点数</td><td>试炼区域等级：22 / 38 / 60 / 80</td><td class="n">0</td><td class="n">2</td><td class="n">4</td><td class="n">6</td><td class="n">8</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">第 2 次试炼如果懒得花金币退裂地之灵，也可暂留裂地之灵 + 巨人神力、等第 3 次试炼再出雄伟英姿；但原站 Act 3 明确优先雄伟英姿，本页按原站顺序标出<b class="src f">原</b><b class="src s">合</b>。</p>
+</section>
+
+<!-- ============ 4 ============ -->
+<section id="s4">
+  <h2><span class="no">4</span>技能宝石配置</h2>
+  <p>下表列出五个阶段全部主动、精魂与辅助宝石（括号内为原站标注的宝石等级），辅助排列顺序即原站 <code>priorityGems</code> 优先级<b class="src f">原</b>。</p>
+  <div class="scroll"><table class="stage-tbl">
+    <thead><tr><th>技能</th><th>① Act 1</th><th>② Act 2（跃击成型）</th><th>③ Act 3</th><th>④ Act 4+</th><th>⑤ Early Endgame</th></tr></thead>
+    <tbody>
+      <tr><th>跃击<span class="en">Leap Slam · 等阶 7</span></th><td class="dim">—</td><td><b>火焰协调 · 陨坑 · 战争铁拳 I</b>（7）</td><td>火焰协调 · 陨坑 · 战争铁拳 II（7）</td><td>火焰协调 · 陨坑 · 战争铁拳 II（7）</td><td>战争铁拳 III · 快速攻击 II · 余震 II · 范围扩大 I（19）</td></tr>
+      <tr><th>七伤破<span class="en">Boneshatter · 等阶 1</span></th><td><b>冲击震波 · 范围扩大 I</b>（1）</td><td><b>冲击震波 · 范围扩大 I</b>（1）</td><td>冲击震波 · 范围扩大 II（9）</td><td>冲击震波 · 范围扩大 I（1）</td><td class="dim">删</td></tr>
+      <tr><th>轰动猛击<span class="en">Rolling Slam · 等阶 1</span></th><td><b>战争铁拳 I · 火焰协调</b>（1）</td><td>战争铁拳 I · 火焰协调（7）</td><td class="dim">删</td><td class="dim">—</td><td class="dim">—</td></tr>
+      <tr><th>奔踏<span class="en">Stampede · 等阶 11</span></th><td class="dim">—</td><td class="dim">—</td><td><b>战争铁拳 II · 动量 · 余震 I</b>（11）</td><td><b>战争铁拳 II · 沉重挥舞 · 余震 II</b>（11）</td><td><b>战争铁拳 III · 沉重挥舞 · 余震 II · 动量</b>（20）</td></tr>
+      <tr><th>锻造之锤<span class="en">Forge Hammer · 等阶 9</span></th><td class="dim">—</td><td>战争铁拳 I · 火焰协调 · 元素军械 II（9）</td><td>战争铁拳 II · 火焰协调 · 元素军械 II（9）</td><td>战争铁拳 II · 火焰协调 · 元素军械 II（9）</td><td>战争铁拳 III · 火焰协调 · 元素军械 II · <b>元素穿透 · 怒火锤炼 II</b>（20）</td></tr>
+      <tr><th>诸天之锤<span class="en">Hammer of the Gods · 等阶 13</span></th><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td><b>沉重挥舞 · 余震 II · 势大力沉 · 战争铁拳 II</b>（13）</td><td><b>战争铁拳 III · 沉重挥舞 · 势大力沉 · 余震 II · 怒火锤炼 II</b>（20）</td></tr>
+      <tr><th>大地震击<span class="en">Sunder · 等阶 9</span></th><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td><b>战争铁拳 III · 快速攻击 II · 余震 II · 势大力沉 · 沉重挥舞</b>（20）</td></tr>
+      <tr><th>震地<span class="en">Earthquake · 等阶 1</span></th><td>不挂辅助（1，首领）</td><td class="dim">删</td><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td></tr>
+      <tr><th>炽焰战吼<span class="en">Infernal Cry · 等阶 3</span></th><td>冷酷（1）</td><td>愤怒战吼 · 冷酷（1）</td><td>愤怒战吼 · 冷酷（9）</td><td>愤怒战吼 · 冷酷（11）</td><td>愤怒战吼 · 冷酷 · 冷却回复 II · 范围扩大 I（19）</td></tr>
+      <tr><th>巨狼猛扑<span class="en">Pounce · 等阶 3 · 需魔符</span></th><td>虹吸印记 I（3）</td><td>虹吸印记 I（3）</td><td>虹吸印记 I（3）</td><td>虹吸印记 I（3）</td><td class="dim">删</td></tr>
+      <tr><th>灰烬之捷<span class="en">Herald of Ash · 30 精魂</span></th><td>不挂辅助（4）</td><td>范围扩大 I · 火焰协调（1）</td><td>范围扩大 II · 火焰协调（1）</td><td>范围扩大 II · 火焰协调（4）</td><td>范围扩大 II · 火焰协调 · 元素军械 II（19）</td></tr>
+      <tr><th>压迫气场<span class="en">Overwhelming Presence · 30 精魂</span></th><td class="dim">—</td><td class="dim">—</td><td>不挂辅助（1）</td><td>不挂辅助（1）</td><td><b>乌崔德的出走</b>（血统，19；需求 65 / 掉落 52）</td></tr>
+      <tr><th>紧急时刻<span class="en">Time of Need · 等阶 8 · 30 精魂</span></th><td class="dim">—</td><td class="dim">—</td><td class="dim">—</td><td>冷却回复 II（14）</td><td>精准 I · 冷却回复 II（14）</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>1.0 关键宝石与辅助效果（poe2db `/cn/` 核验）</h3>
+  <div class="scroll"><table class="tight">
+    <thead><tr><th>宝石</th><th class="n">等阶 / 需求</th><th>简中效果</th></tr></thead>
+    <tbody>
+      <tr><td><b>陨坑</b><span class="en">Crater</span></td><td class="n">等阶 2（16 级）</td><td>跃入空中的近战技能着地时触发陨坑：物理伤害 80% 转火焰，生成 3 道长 1.5 米裂缝（持续 10 秒，上限 9 道）<b class="src db">库</b></td></tr>
+      <tr><td><b>火焰协调</b><span class="en">Fire Attunement</span></td><td class="n">等阶 1</td><td>获得等同于 25% 伤害的额外火焰伤害；冰霜与闪电伤害总降 50%<b class="src db">库</b></td></tr>
+      <tr><td><b>沉重挥舞</b><span class="en">Heavy Swing</span></td><td class="n">等阶 4（45 级）</td><td>近战物理伤害总增 35%，攻击速度总降 10%（1.0 奔踏不吃攻速，属于纯赚）<b class="src db">库</b><b class="src f">原</b></td></tr>
+      <tr><td><b>余震 I / II</b><span class="en">Aftershock</span></td><td class="n">等阶 2 / 4</td><td>被辅助猛击技能获得 25% / <b>35% 溢出几率</b>造成一次余震<b class="src db">库</b></td></tr>
+      <tr><td><b>元素穿透</b><span class="en">Elemental Penetration</span></td><td class="n">+5 智慧</td><td>被辅助技能的击中穿透敌人 30% 的元素抗性（1.0 替代火焰穿透 II）<b class="src db">库</b><b class="src f">原</b></td></tr>
+      <tr><td><b>怒火锤炼 II</b><span class="en">Rageforged II</span></td><td class="n">等阶 5（55 级）</td><td>消耗 10 点怒火使伤害总增 35%；30% 几率不移除怒火仍获增益<b class="src db">库</b></td></tr>
+      <tr><td><b>战争铁拳 I / II / III</b><span class="en">Fist of War</span></td><td class="n">等阶 1 / 3 / 5</td><td>提供先祖加持，冷却 6 / 4 / 14 秒；III 让先祖加持效果翻倍，消耗倍率 200%<b class="src db">库</b></td></tr>
+      <tr><td><b>紧急时刻</b><span class="en">Time of Need</span></td><td class="n">等阶 8 · 30 精魂</td><td>每 9.3–8.1 秒祈求祝福回复 117–628 生命，并移除诅咒与元素异常状态<b class="src db">库</b></td></tr>
+      <tr><td><b>巨狼猛扑 + 虹吸印记 I</b><span class="en">Pounce · Mark of Siphoning I</span></td><td class="n">等阶 3 / 等阶 1</td><td>需魔符；变形狼人远程扑跃赶路，击中被标记敌人偷取 8% 物理击中伤害为魔力<b class="src db">库</b></td></tr>
+      <tr><td><b>乌崔德的出走</b>（血统）<span class="en">Uhtred's Exodus</span></td><td class="n">需求 65 · 掉落 52</td><td>欧罗什，堕落之源掉落；若没有其他辅助宝石，被辅助技能宝石等级 +3<b class="src db">库</b></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 5 ============ -->
+<section id="s5">
+  <h2><span class="no">5</span>操作循环</h2>
+  <h3>①–② 剧情前期（第 1–2 幕：跃击 + 七伤破核心手感）</h3>
+  <ol>
+    <li><b>第 1 幕清图</b>：放<b>轰动猛击</b>，第一下砸中把怪打成“准备晕眩”后，<b>立刻按七伤破</b>取消后摇一口气炸清整群；长距离跑图切魔符放<b>巨狼猛扑</b><b class="src f">原</b>。</li>
+    <li><b>第 2 幕清图（最爽阶段）</b>：用<b>跃击 + 陨坑</b>替代轰动猛击起手——一跳砸进怪堆铺出 3 道裂缝并打出准备晕眩 → 秒接<b>七伤破</b>触发冲击震波全屏引爆，兼顾位移与清怪<b class="src f">原</b>。</li>
+    <li><b>第 1–2 幕首领</b>：第 1 幕脚下放<b>震地</b>，用轰动猛击或平 A 打出晕眩准备 → 七伤破重晕 → 打满轰动猛击二段（对重晕增伤）。第 2 幕先用<b>跃击 + 陨坑</b>在首领脚下铺裂缝，再用轰动猛击或<b>锻造之锤 + 炽焰战吼</b>引爆<b class="src f">原</b>。</li>
+  </ol>
+  <h3>③–④ 剧情中后期（第 3–6 幕 → 进图）</h3>
+  <ol>
+    <li><b>清图</b>：平地直接按<b>奔踏</b>一路碾过去；遇到高低台、窄门或障碍物用<b>跃击</b>飞过去，残血/未炸死的精英怪立刻补一发<b>七伤破</b><b class="src f">原</b>。</li>
+    <li><b>首领爆发</b>：<b>锻造之锤 → 炽焰战吼引爆成熔岩裂缝 → 奔踏来回踩触发连锁余震 → 重晕准备时接七伤破 → 诸天之锤</b><b class="src f">原</b>。<span class="chip must">不做会崩</span> ④ 阶段诸天之锤必须攒满 20 点荣耀才能释放，荣耀来自重度晕眩，所以七伤破在这一阶段千万别提前拆掉<b class="src db">库</b>。</li>
+  </ol>
+  <h3>⑤ 终局初期（Early Endgame）</h3>
+  <ol>
+    <li><b>安全起手 + 速刷</b>：1.0 加快了<b>大地震击（Sunder）</b>前摇，作者建议遇到高危精英/词缀怪群先远程甩一发大地震击压血线，再用<b>奔踏</b>冲进场收割；跃击继续用来跳地形<b class="src f">原</b>。</li>
+    <li><b>首领循环</b>：锻造之锤 → 炽焰战吼 → 奔踏 / 大地震击叠晕眩与余震（第 4 次升华先祖神威让每第二个猛击自动先祖加持 × 战争铁拳 III）→ 重晕后砸<b>诸天之锤</b><b class="src f">原</b>。</li>
+  </ol>
+</section>
+
+<!-- ============ 6 ============ -->
+<section id="s6">
+  <h2><span class="no">6</span>属性达标值</h2>
+  <div class="scroll"><table class="stage-tbl">
+    <thead><tr><th>项目</th><th>① Act 1</th><th>② Act 2</th><th>③ Act 3</th><th>④ Act 4+</th><th>⑤ Early Endgame</th></tr></thead>
+    <tbody>
+      <tr><th>生命</th><td colspan="4">原站未给（剧情期优先保证不被首领秒）</td><td>原站未给；装备生命词缀中位合计约 1,220<b class="src s">合</b></td></tr>
+      <tr><th>护甲</th><td colspan="4">原站未给</td><td>原站未给（防具 4 件合计基础+词缀约 4,295，不含天赋放大）<b class="src s">合</b></td></tr>
+      <tr><th>魔力</th><td colspan="3">正常（靠虹吸印记 I 与蓝药）</td><td colspan="2"><b>0（祭血术）</b>；靠紧急时刻 + 秒回 + 生命偷取</td></tr>
+      <tr><th>元素抗性</th><td>第 1 幕补冰抗</td><td>第 2 幕补电抗</td><td>三抗稳步补高</td><td>进图前<b>三抗 75%</b></td><td>三抗 75% 封顶</td></tr>
+      <tr><th>混沌抗性</th><td colspan="4">原站未给</td><td>双紫晶戒固有 + 2 颗塔卡提灵核 ≈ 40–52%（不含惩罚）<b class="src s">合</b></td></tr>
+      <tr><th>力量（真实硬线）</th><td>无</td><td>镶钉巨棍 31 / 跃击 41</td><td>神殿巨锤 52 / 奔踏 74</td><td>蛇纹大锤 80 / 诸天锤 92 / 进图装 114–121</td><td><b>163（庞然大锤）</b>；20 级宝石 157</td></tr>
+      <tr><th>原站宝石需求</th><td class="num">力 20 · 敏 0 · 智 10</td><td class="num">力 60 · 敏 0 · 智 15</td><td class="num">力 60 · 敏 5 · 智 15</td><td class="num">力 85 · 敏 5 · 智 15</td><td class="num">力 115 · 敏 30 · 智 20</td></tr>
+      <tr><th>移动速度</th><td>有移速就穿</td><td>15–20%</td><td>20–25%</td><td>进图前换 <b>30%</b>（猎豹的）</td><td>鞋 30% + 涂油「加速」3%（若改涂磨砺之刃则 30%）</td></tr>
+      <tr><th>精魂（占用 / 上限）</th><td>30 / 30</td><td>30 / 30</td><td>60 / 60</td><td>90 / 100</td><td>90 / 100</td></tr>
+    </tbody>
+  </table></div>
+  <p class="small">注：原站「宝石需求」是所有辅助宝石的 +5 属性按颜色相加，不是游戏内面板实际门槛；真正卡穿戴的是上表「力量（真实硬线）」一行。另外 ⑤ 阶段敏捷需满足动量等辅助的 30 敏捷需求，靠<b>翠玉项链</b>固有 +10–15 敏捷与少量属性词缀即可轻松达标<b class="src s">合</b>。</p>
+</section>
+
+<!-- ============ 7 ============ -->
+<section id="s7">
+  <h2><span class="no">7</span>装备与词缀</h2>
+  <div class="callout warn"><span class="lab">避坑：别按原站 Act 1–4+ 的防具栏去买</span>
+    <p>原站 Act 1 到 Act 4+ 四个变体的防具与首饰依然挂着同一套高等级占位装备（61 级荣耀战铠、75 级瓦尔护手与瓦尔胫甲、35 级三相戒），剧情期根本穿不上，与作者正文“战役别管防具，只找高物理伤害双手锤”矛盾。本页 ①–③ 只照原站锤子路线走，④ 的 65 级进图装由 ⑤ 的词缀模板降档推算，⑤ 全部照原站 1.0 实测悬浮框列出<b class="src f">原</b><b class="src s">合</b>。</p>
+  </div>
+
+  <h3>①–⑤ 全阶段装备总览</h3>
+  <div class="scroll"><table class="stage-tbl">
+    <thead><tr><th>部位</th><th>① Act 1</th><th>② Act 2</th><th>③ Act 3</th><th>④ Act 4+（进图推算）</th><th>⑤ Early Endgame（原站实测）</th></tr></thead>
+    <tbody>
+      <tr><th>主手</th><td><b>伐采巨棍</b>（1 级）：物理 % + 附加物理<b class="src f">原</b></td><td><b>镶钉巨棍</b>（16 级 · 31 力）：物理 % + 附加物理<b class="src f">原</b></td><td><b>神殿巨锤</b>（28 级 · 52 力）：物理 % + 附加物理<b class="src f">原</b></td><td>45 级<b>蛇纹大锤</b>（80 力）→ 65 级<b>伟岸巨锤</b>（114 力）<b class="src f">原</b><b class="src s">合</b></td><td><b>庞然大锤</b>（77 级 · 163 力）：+3 攻击技能 · 物理 % · 附加物理 · 攻速 · 2 高级钢铁符文<b class="src f">原</b></td></tr>
+      <tr><th>头盔</th><td colspan="3">路边捡带生命/抗性的即可</td><td>65 级力量巨盔：生命 · 护甲 · 护甲转元素 · 抗性<b class="src s">合</b></td><td><b>典范巨盔</b>（75 级）：生命 · 护甲 · 护甲转元素 · 火抗 · 稀有度 · 1 高级钢铁符文</td></tr>
+      <tr><th>胸甲</th><td colspan="3">同上（有高护甲底优先）</td><td>65 级荣耀战铠 / 62 级石制胸甲：高护甲 · 生命 · 抗性<b class="src s">合</b></td><td><b>华丽战铠</b>（70 级，固有秒回）：高护甲 · 生命 · 护甲转元素 · 电抗 · 力量 · 2 高级钢铁符文</td></tr>
+      <tr><th>手套</th><td colspan="3">同上</td><td>59–65 级力量护手：生命 · 物理点伤 · 抗性<b class="src s">合</b></td><td><b>瓦尔护手</b>（75 级）：生命 · 护甲 · 物理点伤 · 护甲转元素 · 火抗 · 稀有度 · 塔卡提灵核</td></tr>
+      <tr><th>鞋子</th><td colspan="3">只看<b>移动速度</b>（15–25%）+ 抗性</td><td><b>堡垒胫甲</b>（65 级）：<b>30% 移速</b> · 生命 · 抗性<b class="src s">合</b></td><td><b>堡垒胫甲</b>（65 级）：30% 移速 · 生命 · 护甲 · 护甲转元素 · 冰抗 · 稀有度 · 塔卡提灵核</td></tr>
+      <tr><th>项链</th><td colspan="3">缺啥属性/抗性戴啥</td><td>星辉 / 翠玉项链：+2 近战技能 · 生命 · 抗性<b class="src s">合</b></td><td><b>翠玉项链</b>：+3 近战技能 · 生命 · 护甲 · 电抗 · 涂「加速」（正文亦推「磨砺之刃」）</td></tr>
+      <tr><th>戒指 ×2</th><td colspan="3">缺抗性就戴单抗戒</td><td>三相戒 ×2：先把三抗补到 75%<b class="src s">合</b></td><td><b>紫晶戒指 ×2</b>：攻击物理 + 火焰点伤 · 生命 · 全抗 · <b>左戒物理生命偷取</b></td></tr>
+      <tr><th>腰带</th><td colspan="3">生命 + 抗性</td><td>重革腰带（50 级）：生命 · 力量 · 抗性<b class="src s">合</b></td><td><b>嵌板腰带</b>：生命 · 护甲 · 三抗 · 咒符持续时间</td></tr>
+      <tr><th>药剂 · 咒符</th><td colspan="3">随等级换大血瓶；有融冰咒符先戴</td><td>终极生命药剂（60 级）+ 融冰 / 真银咒符<b class="src s">合</b></td><td>终极生命药剂（回复量 + 自动充能）· <b>为了乌托邦</b> · 真银咒符 · 融冰咒符</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>⑤ Early Endgame 逐件词缀明细（原站 1.0 实测）</h3>
+  <p class="small">所有词缀区间直接采自 Mobalytics 1.0 `Early Endgame` 实时悬浮框；档次名与物品等级门槛核对自 poe2db 简中词缀页。交易查询未直接抓取 JSON，请在国服或国际服交易站按表中词缀与底材筛选。</p>
+
+  <div class="slots">
+    <article class="slot">
+      <div class="slot-head"><h4>主手 · 庞然大锤 <span class="en">Massive Greathammer</span></h4><span class="req">需求 77 级 · 163 力量 · 基础物理 109–147 · 1.1 次/秒 · ilvl 82</span></div>
+      <div class="slot-body">
+        <div class="scroll"><table>
+          <thead><tr><th>词缀（简中原文）</th><th>English（原站 1.0 区间）</th><th>是否必须</th><th>档次 / 门槛</th></tr></thead>
+          <tbody>
+            <tr><td>附加 26–39 到 44–66 物理伤害</td><td>Adds (26-39) to (44-66) Physical Damage</td><td><span class="chip must">核心</span></td><td class="tier">锻炼的 / 迸出的（65–75）</td></tr>
+            <tr><td>物理伤害提高 110–134%</td><td>(110-134)% increased Physical Damage</td><td><span class="chip must">核心</span></td><td class="tier">嗜血的（46，越高达标越好）</td></tr>
+            <tr><td>物理伤害提高 65–74% ＋ 命中值 +150–174</td><td>(65-74)% increased Physical Damage / +(150-174) Accuracy</td><td><span class="chip must">核心</span></td><td class="tier">帝王的（70，混合词缀）</td></tr>
+            <tr><td>所有攻击技能等级 +3</td><td>+3 to Level of all Attack Skills</td><td><span class="chip ok">优先</span></td><td class="tier">1.0 已修正（不再是 0.5.5 报错的 +5）</td></tr>
+            <tr><td>攻击速度提高 20–22%</td><td>(20-22)% increased Attack Speed</td><td><span class="chip ok">优先</span></td><td class="tier">名声之（45）</td></tr>
+            <tr><td>晕眩持续时间提高 23–26%</td><td>(23-26)% increased Stun Duration</td><td><span class="chip na">可选</span></td><td class="tier">蹒跚之（58）</td></tr>
+          </tbody>
+        </table></div>
+        <div class="slot-notes"><p>插 <b>2× 高级钢铁符文（Greater Iron Rune）</b>：1.0 需求 52 级，每颗提供武器物理伤害提高 18%<b class="src f">原</b>。</p></div>
+      </div>
+    </article>
+
+    <article class="slot">
+      <div class="slot-head"><h4>头盔 · 典范巨盔 <span class="en">Paragon Greathelm</span></h4><span class="req">需求 75 级 · 107 力量 · 成品护甲 1,303 · ilvl 80</span></div>
+      <div class="slot-body">
+        <div class="scroll"><table>
+          <thead><tr><th>词缀（简中原文）</th><th>English（原站 1.0 区间）</th><th>优先级</th><th>档次 / 门槛</th></tr></thead>
+          <tbody>
+            <tr><td>+120–139 生命上限</td><td>+(120-139) to maximum Life</td><td><span class="chip must">核心</span></td><td class="tier">健将的（60）</td></tr>
+            <tr><td>+141–186 护甲 · 护甲提高 80–91%</td><td>+(141-186) to Armour · (80-91)% increased Armour</td><td><span class="chip must">核心</span></td><td class="tier">围绕的（54）· 围城的（60）</td></tr>
+            <tr><td>+38–43% 的护甲同样作用于元素伤害</td><td>+(38-43)% of Armour also applies to Elemental Damage</td><td><span class="chip must">核心</span></td><td class="tier">毛皮之（66）</td></tr>
+            <tr><td>火焰抗性 +31–35%</td><td>+(31-35)% to Fire Resistance</td><td><span class="chip ok">凑抗</span></td><td class="tier">火山之（60）</td></tr>
+            <tr><td>物品稀有度提高 11–14%</td><td>(11-14)% increased Rarity of Items found</td><td><span class="chip na">可选</span></td><td class="tier">收藏家的（29）</td></tr>
+          </tbody>
+        </table></div>
+        <div class="slot-notes"><p>插 <b>1× 高级钢铁符文</b>（护甲、闪避与能量护盾提高 18%）<b class="src f">原</b>。</p></div>
+      </div>
+    </article>
+
+    <article class="slot">
+      <div class="slot-head"><h4>胸甲 · 华丽战铠 <span class="en">Ornate Plate</span></h4><span class="req">需求 70 级 · 121 力量 · 固有：生命每秒再生 1.5–2.5% · 成品护甲 2,154 · ilvl 82</span></div>
+      <div class="slot-body">
+        <div class="scroll"><table>
+          <thead><tr><th>词缀（简中原文）</th><th>English（原站 1.0 区间）</th><th>优先级</th><th>档次 / 门槛</th></tr></thead>
+          <tbody>
+            <tr><td>+268–311 护甲 · 护甲提高 92–100%</td><td>+(268-311) to Armour · (92-100)% increased Armour</td><td><span class="chip must">核心</span></td><td class="tier">不动的（75）· 坚不可摧的（65）</td></tr>
+            <tr><td>+160–179 生命上限</td><td>+(160-179) to maximum Life</td><td><span class="chip must">核心</span></td><td class="tier">丰饶的（65）</td></tr>
+            <tr><td>+44–50% 的护甲同样作用于元素伤害</td><td>+(44-50)% of Armour also applies to Elemental Damage</td><td><span class="chip must">核心</span></td><td class="tier">热密之（81）</td></tr>
+            <tr><td>+31–33 力量 · 闪电抗性 +26–30%</td><td>+(31-33) Strength · +(26-30)% Lightning Resistance</td><td><span class="chip ok">优先</span></td><td class="tier">泰坦之（74）· 暴风雨之（49）</td></tr>
+          </tbody>
+        </table></div>
+        <div class="slot-notes"><p>插 <b>2× 高级钢铁符文</b>。天赋「刚毅金属」只放大胸甲护甲 +80%，因此胸甲的护甲数值在四件防具里优先级最高，华丽战铠固有秒回也正好喂养祭血术<b class="src s">合</b>。</p></div>
+      </div>
+    </article>
+
+    <article class="slot">
+      <div class="slot-head"><h4>手套 · 瓦尔护手 <span class="en">Vaal Mitts</span></h4><span class="req">需求 75 级 · 94 力量 · 成品护甲 299 · ilvl 80</span></div>
+      <div class="slot-body">
+        <div class="scroll"><table>
+          <thead><tr><th>词缀（简中原文）</th><th>English（原站 1.0 区间）</th><th>优先级</th><th>档次 / 门槛</th></tr></thead>
+          <tbody>
+            <tr><td>+160–179 生命上限 · 护甲提高 39–44%</td><td>+(160-179) maximum Life · (39-44)% increased Armour</td><td><span class="chip must">核心</span></td><td class="tier">健将的（60）+ 鳄鱼的混合词缀（78）</td></tr>
+            <tr><td>攻击附加 5–7 到 9–13 物理伤害</td><td>Adds (5-7) to (9-13) Physical Damage to Attacks</td><td><span class="chip ok">优先</span></td><td class="tier">熠熠的（46）</td></tr>
+            <tr><td>+38–43% 的护甲同样作用于元素伤害</td><td>+(38-43)% of Armour also applies to Elemental Damage</td><td><span class="chip must">核心</span></td><td class="tier">毛皮之（66）</td></tr>
+            <tr><td>火焰抗性 +36–40% · 物品稀有度 19–21%</td><td>+(36-40)% Fire Res · (19-21)% Rarity</td><td><span class="chip na">可选</span></td><td class="tier">岩浆之（71）；稀有度 19–21% 超出手套常规上限，交易时放宽到 15%</td></tr>
+          </tbody>
+        </table></div>
+        <div class="slot-notes"><p>插 <b>1× 塔卡提的灵核（Soul Core of Tacati）</b>：需求 35 级，护甲混沌抗性 +13%<b class="src f">原</b>。</p></div>
+      </div>
+    </article>
+
+    <article class="slot">
+      <div class="slot-head"><h4>鞋子 · 堡垒胫甲 <span class="en">Bulwark Greaves</span></h4><span class="req">需求 65 级 · 86 力量 · 成品护甲 539 · ilvl 66</span></div>
+      <div class="slot-body">
+        <div class="scroll"><table>
+          <thead><tr><th>词缀（简中原文）</th><th>English（原站 1.0 区间）</th><th>优先级</th><th>档次 / 门槛</th></tr></thead>
+          <tbody>
+            <tr><td>移动速度提高 30%</td><td>30% increased Movement Speed</td><td><span class="chip must">核心</span></td><td class="tier">猎豹的（65）</td></tr>
+            <tr><td>+120–139 生命上限 · 护甲提高 80–91%</td><td>+(120-139) maximum Life · (80-91)% increased Armour</td><td><span class="chip must">核心</span></td><td class="tier">健将的（60）· 围城的（60）</td></tr>
+            <tr><td>+38–43% 的护甲同样作用于元素伤害</td><td>+(38-43)% of Armour also applies to Elemental Damage</td><td><span class="chip must">核心</span></td><td class="tier">毛皮之（66）</td></tr>
+            <tr><td>冰霜抗性 +26–30% · 物品稀有度 11–14%</td><td>+(26-30)% Cold Res · (11-14)% Rarity</td><td><span class="chip ok">凑抗</span></td><td class="tier">海象之（50）· 扫荡之（24）</td></tr>
+          </tbody>
+        </table></div>
+        <div class="slot-notes"><p>插 <b>1× 塔卡提的灵核</b>（混沌抗性 +13%）。这件 66 级底材在 ④ 刚进图时就能直接买来用到 ⑤，性价比最高<b class="src s">合</b>。</p></div>
+      </div>
+    </article>
+
+    <article class="slot">
+      <div class="slot-head"><h4>项链 · 翠玉项链 <span class="en">Jade Amulet</span></h4><span class="req">需求 8 级 · 固有 +10–15 敏捷 · 悬浮框涂油：加速（正文亦推：磨砺之刃）</span></div>
+      <div class="slot-body">
+        <div class="scroll"><table>
+          <thead><tr><th>词缀（简中原文）</th><th>English（原站 1.0 区间）</th><th>优先级</th><th>档次 / 门槛</th></tr></thead>
+          <tbody>
+            <tr><td>所有近战技能等级 +3</td><td>+3 to Level of all Melee Skills</td><td><span class="chip must">核心</span></td><td class="tier">激战之（75）</td></tr>
+            <tr><td>+160–179 生命上限</td><td>+(160-179) to maximum Life</td><td><span class="chip must">核心</span></td><td class="tier"><span class="chip bad">疑似超档</span> 交易放宽到 120+（健将的 60）</td></tr>
+            <tr><td>护甲提高 21–26% · 闪电抗性 +36–40%</td><td>(21-26)% increased Armour · +(36-40)% Lightning Res</td><td><span class="chip ok">优先</span></td><td class="tier">甲壳的（33）· 电之（71）</td></tr>
+            <tr><td>+80–89 能量护盾上限</td><td>+(80-89) to maximum Energy Shield</td><td><span class="chip na">非必需</span></td><td class="tier">炽焰的（80）；原站附带词缀，交易时可换成力量/全属性</td></tr>
+          </tbody>
+        </table></div>
+        <div class="slot-notes"><p><b>涂油说明</b>：原站 `Early Endgame` 装备悬浮框涂的是<b>加速（Acceleration）</b>（恐惧 + 嫉妒 + 憎恶：+3% 移速、+10% 技能速度），而 1.0 正文与 `Endgame` 推荐涂<b>磨砺之刃（Honed Blade）</b>（液化情感：内疚 + 憎恶 + 愤怒；命中值 +15%、击中稀有和传奇敌人伤害 +50%）<b class="src f">原</b><b class="src db">库</b>。追求跑图手感选加速，缺首领爆发选磨砺之刃<b class="src s">合</b>。</p></div>
+      </div>
+    </article>
+
+    <article class="slot">
+      <div class="slot-head"><h4>戒指 · 紫晶戒指 ×2 <span class="en">Amethyst Ring</span></h4><span class="req">需求 20 级 · 固有 混沌抗性 +7–13%</span></div>
+      <div class="slot-body">
+        <div class="scroll"><table>
+          <thead><tr><th>槽位 · 词缀（简中原文）</th><th>English（原站 1.0 区间）</th><th>优先级</th></tr></thead>
+          <tbody>
+            <tr><td><b>左戒</b>：攻击附加 10–15 到 18–26 物理 · 13–19 到 27–32 火焰</td><td>Adds Phys / Fire Damage to Attacks</td><td><span class="chip must">核心</span></td></tr>
+            <tr><td><b>左戒</b>：+100–119 生命 · 全元素抗性 +12–14% · 冰抗 +31–35%</td><td>Life · All Ele Res · Cold Res</td><td><span class="chip must">核心</span></td></tr>
+            <tr><td><b>左戒</b>：物理攻击伤害的 8–8.9% 转化为生命偷取</td><td>Leech (8-8.9)% of Physical Attack Damage as Life</td><td><span class="chip must">核心（祭血术续航）</span></td></tr>
+            <tr><td><b>右戒</b>：攻击附加 12–19 到 22–32 物理 · 25–29 到 37–45 火焰</td><td>Adds Phys / Fire Damage to Attacks</td><td><span class="chip must">核心</span></td></tr>
+            <tr><td><b>右戒</b>：+100–119 生命 · 全元素抗性 +17–18% · +21–24 智慧 · 稀有度 15–18%</td><td>Life · All Ele Res · Int · Rarity</td><td><span class="chip ok">优先</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="slot-notes"><p>左戒的<b>物理生命偷取</b>在祭血术后非常重要；右戒的 +21–24 智慧负责补足元素穿透与紧急时刻的智慧需求。交易时左戒偷取可放宽到 7%+，右戒全抗放宽到 15%+<b class="src s">合</b>。</p></div>
+      </div>
+    </article>
+
+    <article class="slot">
+      <div class="slot-head"><h4>腰带 · 嵌板腰带 <span class="en">Plate Belt</span></h4><span class="req">需求 24 级 · 固有 +140–180 护甲 · 1–3 咒符槽</span></div>
+      <div class="slot-body">
+        <div class="scroll"><table>
+          <thead><tr><th>词缀（简中原文）</th><th>English（原站 1.0 区间）</th><th>优先级</th></tr></thead>
+          <tbody>
+            <tr><td>+160–179 生命上限 · +187–225 护甲</td><td>+(160-179) maximum Life · +(187-225) Armour</td><td><span class="chip must">核心</span></td></tr>
+            <tr><td>火焰 / 冰霜 / 闪电抗性各 +31–35%</td><td>+(31-35)% Fire / Cold / Lightning Resistance</td><td><span class="chip must">补抗主力</span></td></tr>
+            <tr><td>咒符效果的持续时间提高 28–33%</td><td>(28-33)% increased Charm Effect Duration</td><td><span class="chip na">可选</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </article>
+
+    <article class="slot">
+      <div class="slot-head"><h4>药剂与咒符</h4><span class="req">终极生命药剂 60 级 · 为了乌托邦 8 级 · 真银 10 级 · 融冰 12 级</span></div>
+      <div class="slot-body">
+        <div class="scroll"><table>
+          <thead><tr><th>物品 · 词缀</th><th>English</th><th>作用</th></tr></thead>
+          <tbody>
+            <tr><td><b>终极生命药剂</b>：回复量提高 56–60% · 每秒获得 0.2 充能</td><td>Ultimate Life Flask</td><td>祭血术紧急抬血与持久战充能</td></tr>
+            <tr><td><b>为了乌托邦</b>（传奇磐石咒符）：被晕眩时自动使用，期间以 200% 护甲防御</td><td>For Utopia (Stone Charm)</td><td>本五合一攻略<b>唯一一件传奇</b>，防连晕暴毙</td></tr>
+            <tr><td><b>真银咒符</b>：同时获得 85–128 防卫 · 每次消耗充能降低 21–23%</td><td>Silver Charm</td><td>被减速时自动触发 + 防卫护盾</td></tr>
+            <tr><td><b>融冰咒符</b>：持续时间提高 21–25%</td><td>Thawing Charm</td><td>防冰冻暴毙，剧情期打到就能提前戴</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </article>
+  </div>
+
+  <h3>插槽与增幅器（本构筑无额外符文槽 `chakras`）</h3>
+  <div class="scroll"><table class="tight">
+    <thead><tr><th>物品</th><th>效果（原站 1.0 / poe2db）</th><th>插在哪</th></tr></thead>
+    <tbody>
+      <tr><td><b>高级钢铁符文</b><span class="en">Greater Iron Rune</span></td><td>1.0 需求 52 级。武器：物理伤害提高 18%；护甲：护甲、闪避和能量护盾提高 18%<b class="src f">原</b></td><td>⑤ 庞然大锤 ×2、华丽战铠 ×2、典范巨盔 ×1</td></tr>
+      <tr><td><b>塔卡提的灵核</b><span class="en">Soul Core of Tacati</span></td><td>需求 35 级。护甲：混沌抗性 +13%<b class="src f">原</b></td><td>⑤ 瓦尔护手 ×1、堡垒胫甲 ×1</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 8 ============ -->
+<section id="s8">
+  <h2><span class="no">8</span>天赋树核心节点</h2>
+  <p><b>完整点法对着原站点，本页只标核心。</b>五档主树总点数严格递进：<code>Act 1: 18</code> → <code>Act 2: 39</code> → <code>Act 3: 56</code> → <code>Act 4+: 88</code> → <code>Early Endgame: 111</code>（总上限 123 点，武器组 1/2 均为空白未分配）<b class="src f">原</b>。下表按 1.0 实测核心大点优先级排列，包含 1.0 删掉旧破甲点后新增的三枚大点。</p>
+  <div class="scroll"><table class="tight">
+    <thead><tr><th>节点</th><th>1.0 效果（原站 / poe2db）</th><th class="n">①</th><th class="n">②</th><th class="n">③</th><th class="n">④</th><th class="n">⑤</th></tr></thead>
+    <tbody>
+      <tr><th colspan="7">① Act 1（5 个核心，18 点）</th></tr>
+      <tr><td><b>凶残</b><span class="en">Brutal · node-5710</span></td><td>+10 力量 · 近战伤害 +16% · 晕眩积蓄 +10%</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>刚毅金属</b><span class="en">Sturdy Metal · node-32416</span></td><td>装备身体护甲的护甲提高 80%</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>冷酷无情</b><span class="en">Relentless · node-7721</span></td><td>+10 力量 · 护甲 +15% · 生命每秒再生 0.5%</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>碾碎</b><span class="en">Smash · node-45363</span></td><td>近战伤害 +20% · 对重度晕眩敌人伤害 +40%</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>燃烧打击</b><span class="en">Burning Strikes · node-6544</span></td><td>获得相当于物理伤害 12% 的额外火焰伤害</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><th colspan="7">② Act 2（+5 个核心，共 39 点）</th></tr>
+      <tr><td><b>回荡冲击</b><span class="en">Reverberating Impact · node-59767</span></td><td>攻击效果区域 +12% · 粉碎护甲 +25%</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>余震</b><span class="en">Aftershocks · node-50253</span></td><td>猛击余震效果范围 +30%</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>倾力裁决</b><span class="en">Crushing Verdict · node-18505</span></td><td>攻击伤害 +50% · 晕眩积蓄 +30% · 攻速 -5%</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>震荡波</b><span class="en">Shockwaves · node-1087</span></td><td>近期用双手近战击晕敌人则效果区域 +25%</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>屠戮之械</b><span class="en">Singular Purpose · node-52392</span></td><td>双手武器伤害 +40% · 晕眩积蓄 +20% · 攻速 -5%</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><th colspan="7">③ Act 3（+3 个核心，共 56 点）</th></tr>
+      <tr><td><b>撕裂大地</b><span class="en">Split the Earth · node-13980</span></td><td>锤类猛击 <b>20% 溢出几率</b>造成余震（1.0 翻倍）</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>迎头痛击</b><span class="en">Skullcrusher · node-2645</span></td><td>锤类对重度晕眩敌人伤害总增 20%</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>辉光之钢</b><span class="en">Polished Iron · node-27950</span></td><td>护甲 +25% · 额外晕眩阈值等于防具护甲 30%</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><th colspan="7">④ Act 4+（+9 个核心，共 88 点 · 1.0 溢出余震全面成型）</th></tr>
+      <tr><td><b>引导之手</b><span class="en">Guided Hand · node-4331</span></td><td>重晕稀有/传奇后 4 秒内下一次攻击获先祖加持；先祖加持伤害 +30%</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>棱彩卫士</b><span class="en">Prism Guard · node-62034</span></td><td>+30% 的护甲同样作用于元素伤害</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>祭血术</b>（关键石）<span class="en">Blood Magic · node-51749</span></td><td>无魔力；技能魔力消耗转化为生命消耗</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>冲击之力</b><span class="en">Impact Force · node-64443</span></td><td>攻击范围伤害 +25% · 晕眩积蓄 +20% · <b>5% 溢出余震</b>（1.0 新增）</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>震荡中心</b><span class="en">Impact Area · node-16626</span></td><td>近期晕眩过敌人则效果区域 +12% · 攻击效果区域 +12%</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>巨兽</b><span class="en">Behemoth · node-5642</span></td><td>生命 +3% · 攻击范围 +8% · <b>10% 溢出余震</b>（1.0 翻倍）</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>卑劣之击</b> <span class="chip tmp">暂译</span><span class="en">Honourless · node-48014</span></td><td>对定身/控制中敌人近战伤害 +50% · 近期近战击中则护甲 +25%</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>爪锤</b> <span class="chip tmp">暂译</span><span class="en">Clawed Hammer · node-1466</span></td><td>猛击 <b>10% 溢出余震</b> · 15% 溢出几率额外生成一道裂缝</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><td><b>破防重击</b> <span class="chip tmp">暂译</span><span class="en">Breaking Blows · node-39347</span></td><td>晕眩积蓄 +30% · 近期晕眩敌人则效果区域 +12%</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td><td class="n tick">✓</td></tr>
+      <tr><th colspan="7">⑤ Early Endgame（+5 个核心，共 111 点）</th></tr>
+      <tr><td><b>战斗迷神</b><span class="en">Battle Trance · node-37276</span></td><td>+8 怒火上限</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td></tr>
+      <tr><td><b>钢化防御</b><span class="en">Tempered Defences · node-18157</span></td><td>护甲 +25% · +15% 的护甲同样作用于元素伤害</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td></tr>
+      <tr><td><b>引导传承</b><span class="en">Channelled Heritage · node-5410</span></td><td>先祖加持的攻击效果范围 +30%</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td></tr>
+      <tr><td><b>全副武装</b><span class="en">Heavy Armour · node-59589</span></td><td>获得护甲等于头/手/鞋力量需求总和的 150%（⑤ 约折合 430 基础护甲）</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td></tr>
+      <tr><td><b>经久不衰</b><span class="en">Made to Last · node-44952</span></td><td>护甲 +30% · 阻挡物理伤害的 5% 吸纳为生命（1.0 提前至本档）</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n">—</td><td class="n tick">✓</td></tr>
+      <tr><td>主树总点数</td><td>—</td><td class="n">18</td><td class="n">39</td><td class="n">56</td><td class="n">88</td><td class="n">111</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 9 ============ -->
+<section id="s9">
+  <h2><span class="no">9</span>珠宝</h2>
+  <p>原站 <b>Act 1 到 Early Endgame 五档全部为 0 颗珠宝</b>（大后期 `Endgame` 才插 1 颗传奇泉井之心 + 2 颗带「近战击中获得怒火」的红玉珠宝）<b class="src f">原</b>。如果你在剧情或初入异界顺路点开了红玉珠宝槽，优先塞<b>近战击中获得怒火（方便 ⑤ 触发怒火锤炼 II）、最大生命、锤类/猛击伤害、护甲、晕眩积蓄</b>的普通红玉珠宝即可<b class="src s">合</b>。</p>
+</section>
+
+<!-- ============ 10 ============ -->
+<section id="s10">
+  <h2><span class="no">10</span>搜索正则（四层 · 简中客户端原文）</h2>
+  <p>全部词元取自 poe2db `/cn/` 简中词缀页并校验物品等级门槛，去掉在简中失效的 <code>^</code> / <code>$</code> 锚点。地上未鉴定蓝装仅匹配前缀/后缀名，已鉴定物品同时匹配底材与词缀正文。原站作者未写搜索正则（其 FilterBlade 过滤器配置与游戏内搜索框不是一回事，且评论区反馈 1.0 暂失效）<b class="src f">原</b><b class="src c">评</b>。</p>
+
+  <h3>第 1 层 · 战役（第 1–4 幕按幕拆四条，止于 45 级蛇纹大锤与 52 级诸天之锤）</h3>
+
+  <div class="rx">
+    <div class="rx-head"><b>第 1 幕（区域 1–15）</b><span class="range">起手伐采巨棍 + 移速 + 首领吉奥诺伯爵（主冰霜）</span><button class="copy" type="button" data-for="rx1a">复制</button></div>
+    <pre id="rx1a">巨棍|重锤|笨重的|锯齿的|磨光的|微光的|步行的|近战技能等级|冰霜抗性 \+[12]\d%</pre>
+    <div class="rx-body"><p>仅纳入 1–15 级能出的低阶词缀（物理 % / 附加物理 / 10% 移速步行的 / 项链 +1 近战 / 冰抗），不混入 16 级以后才生成的死词元<b class="src db">库</b>。</p></div>
+  </div>
+
+  <div class="rx">
+    <div class="rx-head"><b>第 2 幕（区域 16–27）</b><span class="range">镶钉巨棍（16 级）+ 跃击七伤破成型 + 首领加曼拉（主闪电）</span><button class="copy" type="button" data-for="rx1b">复制</button></div>
+    <pre id="rx1b">镶钉巨棍|巨棍|巨锤|邪恶的|抛光的|短跑的|决斗之|近战技能等级|闪电抗性 \+[12]\d%</pre>
+    <div class="rx-body"><p>邪恶的（16 级物理 %）、抛光的（16 级附加物理）、短跑的（16 级 15% 移速）、决斗之（18 级锤子 +2 近战）、闪电抗性针对第 2 幕首领加曼拉<b class="src db">库</b>。</p></div>
+  </div>
+
+  <div class="rx">
+    <div class="rx-head"><b>第 3 幕（区域 28–44）</b><span class="range">神殿巨锤（28 级）+ 奔踏上线（41 级）+ 20% 移速</span><button class="copy" type="button" data-for="rx1c">复制</button></div>
+    <pre id="rx1c">神殿巨锤|巨锤|大锤|狠毒的|砥砺的|种马的|纷争之|决斗之|近战技能等级|抗性 \+[12]\d%</pre>
+    <div class="rx-body"><p>狠毒的（33 级物理 %）、砥砺的（33 级附加物理，亦命中手套/戒指）、种马的（33 级 20% 移速）、纷争之（36 级锤子 +3 近战）<b class="src db">库</b>。</p></div>
+  </div>
+
+  <div class="rx">
+    <div class="rx-head"><b>第 4 幕（区域 45–53）</b><span class="range">蛇纹大锤（45 级）+ 25% 移速 · 止于 52 级诸天之锤</span><button class="copy" type="button" data-for="rx1d">复制</button></div>
+    <pre id="rx1d">蛇纹大锤|狼牙巨锤|嗜血的|熠熠的|瞪羚的|名声之|填充之|纷争之|抗性 \+[23]\d%</pre>
+    <div class="rx-body"><p>蛇纹大锤（45 级）/ 狼牙巨锤（52 级）；嗜血的（46 级物理 110–134%）、熠熠的（46 级附加物理）、瞪羚的（46 级 25% 移速）、名声之（45 级 20% 攻速）、填充之（48 级护甲作用于元素伤害）<b class="src db">库</b>。</p></div>
+  </div>
+
+  <h3>第 2 层 · 第 5–6 幕 / 间章过渡（区域 54–64，三抗凑满 + 过渡武器）</h3>
+  <div class="rx">
+    <div class="rx-head"><b>第 5–6 幕 / 间章</b><span class="range">区域 54–64 · 止于 65 级进图底材</span><button class="copy" type="button" data-for="rx2">复制</button></div>
+    <pre id="rx2">沉重大锤|石制胸甲|残酷的|锋利的|阳刚的|健将的|炉火之|海象之|暴风雨之|火山之|北极熊之|台风之|填充之|巨人之|瞪羚的</pre>
+    <div class="rx-body"><p>59 级沉重大锤与 62 级石制胸甲；60 级起可刷出残酷的（135–154% 物理）、锋利的（附加物理）、健将的生命与 31–35% 单抗（火山之/北极熊之/台风之）；巨人之（55 级力量）开始垫力量值<b class="src db">库</b>。</p></div>
+  </div>
+
+  <h3>第 3 层 · 进图门槛（区域 65–76，止于 77 级庞然大锤 163 力与 80 级先祖神威）</h3>
+  <div class="rx">
+    <div class="rx-head"><b>进图过渡（刻意收窄）</b><span class="range">区域 65–76 · 只留移速 / 三抗 / 力量 / 过渡防具；52 级掉落池起留意终局「乌崔德的出走」</span><button class="copy" type="button" data-for="rx3">复制</button></div>
+    <pre id="rx3">堡垒胫甲|荣耀战铠|伟岸巨锤|猎豹的|健将的|丰饶的|火山之|北极熊之|台风之|岩浆之|寒冰之|电之|填充之|毛皮之|巨人之|海兽之|泰坦之</pre>
+    <div class="rx-body"><p><b>为什么收窄</b>：77 级会整把换庞然大锤、75 级才换典范巨盔/瓦尔护手，这一段刻意排除高阶伤害词缀与稀有度词缀，只抓 65 级就能毕业的<b>堡垒胫甲 + 猎豹的（30% 移速）</b>、高生命、满三抗、护甲转元素（填充之 48 / 毛皮之 66）以及把力量垫到 163 的力量后缀（海兽之 66 / 泰坦之 74）<b class="src db">库</b><b class="src s">合</b>。</p></div>
+  </div>
+
+  <h3>第 4 层 · 终局初期（区域 77+，解开庞然大锤 163 力与先祖神威）</h3>
+  <div class="rx">
+    <div class="rx-head"><b>终局初期（Early Endgame）</b><span class="range">区域 77+ · 目标底材 + 高阶物理/护甲转元素/技能等级</span><button class="copy" type="button" data-for="rx4">复制</button></div>
+    <pre id="rx4">庞然大锤|典范巨盔|华丽战铠|瓦尔护手|堡垒胫甲|无情的|强横的|锻炼的|迸出的|帝王的|名声之|恶名之|热密之|毛皮之|丰饶的|激战之|岩浆之|寒冰之|电之|改革的</pre>
+    <div class="rx-body"><p>五件目标底材 + 高阶物理（强横的 75 / 无情的 82 / 锻炼的 65 / 迸出的 75 / 帝王的 70）+ 攻速（名声之 45 / 恶名之 60）+ 护甲转元素（毛皮之 66 / 热密之 81）+ 项链 +3 近战（激战之 75）+ 三抗 36–40% + 腰带咒符持续（改革的 75）。<b>撞名提示</b>：「电之」会同时命中「静电之」；「锻炼的」「迸出的」也命中手套与戒指攻击附加物理<b class="src db">库</b>。</p></div>
+  </div>
+</section>
+
+<!-- ============ 11 ============ -->
+<section id="s11">
+  <h2><span class="no">11</span>作者答疑与坑</h2>
+  <div class="callout warn"><span class="lab">1.0 必看避坑（正文 + 评论区）</span>
+    <ul>
+      <li><b>不要再点破甲 / 碎裂痛击</b>：1.0 重做后重度晕眩不再粉碎护甲，照抄 0.5.5 旧图去点碎裂痛击和装甲回收会完全失效<b class="src f">原</b><b class="src c">评</b>。</li>
+      <li><b>不要给奔踏插快速攻击</b>：1.0 攻速不再影响奔踏，直接换<b>沉重挥舞（Heavy Swing）</b>白赚 35% 总增<b class="src f">原</b>。</li>
+      <li><b>不要强行点巨人之血（Giant's Blood）</b>：作者明确回复过“属性需求太高”，剧情与终局初期完全不走双持双手锤<b class="src c">评</b>。</li>
+      <li><b>过滤器链接异常</b>：评论区（抓前 20 小时）有玩家反馈原站的 FilterBlade 过滤器链接目前无法加载，先用通用 PoE2 1.0 过滤器即可<b class="src c">评</b>。</li>
+      <li><b>如果后续自己往 Endgame 升</b>：评论区多人反馈开<b>狂暴（Berserk）</b>掉血非常猛，必须在防具上补足生命每秒再生，否则会把自己烧死<b class="src c">评</b>。</li>
+    </ul>
+  </div>
+  <ul>
+    <li><b>1.0 锻造之锤手感变化</b>：评论区提到锻造之锤在 1.0 略有削弱，T15 高词缀单体会变慢一点，因此 ⑤ 阶段要靠<b>大地震击 + 诸天之锤 + 高溢出余震</b>共同补足单体<b class="src c">评</b><b class="src s">合</b>。</li>
+    <li><b>任务常驻增益选择（原站）</b>：第 2 幕选护符充能获得；第 3 幕选晕眩阈值；第 4 幕选生命药剂回复、+5% 抗性试炼、+30% 护甲/闪避/护盾<b class="src f">原</b>。</li>
+    <li><b>是否需要切武器组</b>：作者在 1.0 FAQ 明确写不需要切武器组（仅第 1–4 幕赶路放巨狼猛扑时需要一把魔符）<b class="src f">原</b>。</li>
+  </ul>
+</section>
+
+<!-- ============ 12 ============ -->
+<section id="s12">
+  <h2><span class="no">12</span>与其他变体的差异</h2>
+  <p class="small">本页把原站 6 个变体里的前 5 个合成五阶段；第 6 档 <code>Endgame</code>（先祖战吼 + 狂暴 + 泽佛伊的恶名 + 阿图鲁伊的放血术 + 泉井之心 + 80 级底材）造价偏高，按你的要求不纳入详细展开。</p>
+  <div class="scroll"><table>
+    <thead><tr><th>维度</th><th>① → ②（Act 1→2）</th><th>② → ③（Act 2→3）</th><th>③ → ④（Act 3→4+）</th><th>④ → ⑤（Act 4+→Early）</th></tr></thead>
+    <tbody>
+      <tr><td>升华</td><td><span class="chip add">增</span>裂地之灵（35% 溢出余震）</td><td><span class="chip chg">改</span>退裂地之灵，换巨人神力 + 雄伟英姿</td><td><span class="chip add">增</span>补回裂地之灵（6 点）</td><td><span class="chip add">增</span>先祖神威（8 点）</td></tr>
+      <tr><td>主动技能</td><td><span class="chip add">增</span><b>跃击</b>、锻造之锤；<span class="chip del">删</span>震地</td><td><span class="chip add">增</span>奔踏、压迫气场；<span class="chip del">删</span>轰动猛击</td><td><span class="chip add">增</span>诸天之锤、紧急时刻</td><td><span class="chip add">增</span>大地震击；<span class="chip del">删</span>七伤破、巨狼猛扑</td></tr>
+      <tr><td>辅助变化</td><td>跃击挂火焰协调·陨坑·战争铁拳 I；炽焰战吼加愤怒战吼</td><td>战争铁拳 I → II；七伤破范围扩大 II</td><td>奔踏动量 → 沉重挥舞、余震 I → II；紧急时刻挂冷却回复 II</td><td>全猛击换<b>战争铁拳 III</b>；锻造之锤加元素穿透、怒火锤炼 II；压迫气场加乌崔德的出走</td></tr>
+      <tr><td>天赋增量</td><td><span class="chip add">增</span>21 点（5 核心大点）</td><td><span class="chip add">增</span>17 点（撕裂大地、迎头痛击、辉光之钢）</td><td><span class="chip add">增</span>32 点（祭血术、引导之手、溢出余震群）</td><td><span class="chip add">增</span>23 点（战斗迷神、钢化防御、引导传承、全副武装、经久不衰）</td></tr>
+      <tr><td>装备变化</td><td>伐采巨棍 → 镶钉巨棍（16 级）</td><td>→ 神殿巨锤（28 级）</td><td>→ 蛇纹大锤（45 级）→ 65 级进图过渡装</td><td>→ <b>庞然大锤</b>（77 级 / 163 力）+ 全身 65–75 级纯护甲稀有装 + 为了乌托邦</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 13 ============ -->
+<section id="s13">
+  <h2><span class="no">13</span>术语对照表</h2>
+  <div class="scroll"><table class="tight">
+    <thead><tr><th>中文</th><th>English</th><th>来源</th></tr></thead>
+    <tbody>
+      <tr><td>战士 · 泰坦 · 裂地之灵 · 雄伟英姿 · 巨人神力 · 先祖神威</td><td>Warrior · Titan · Earthbreaker · Hulking Form · Colossal Capacity · Ancestral Empowerment</td><td>poe2db `/cn/`</td></tr>
+      <tr><td>溢出几率 · 余震 · 重度晕眩 · 先祖加持 · 荣耀 · 精魂</td><td>Surpassing Chance · Aftershock · Heavy Stun · Ancestrally Boosted · Glory · Spirit</td><td>poe2db `/cn/`</td></tr>
+      <tr><td>轰动猛击 · 七伤破 · 跃击 · 震地 · 锻造之锤 · 奔踏 · 诸天之锤 · 大地震击</td><td>Rolling Slam · Boneshatter · Leap Slam · Earthquake · Forge Hammer · Stampede · Hammer of the Gods · Sunder</td><td>poe2db `/cn/`</td></tr>
+      <tr><td>炽焰战吼 · 灰烬之捷 · 压迫气场 · 紧急时刻 · 巨狼猛扑</td><td>Infernal Cry · Herald of Ash · Overwhelming Presence · Time of Need · Pounce</td><td>poe2db `/cn/`</td></tr>
+      <tr><td>战争铁拳 · 火焰协调 · 陨坑 · 冲击震波 · 范围扩大 · 动量 · 余震 · 沉重挥舞 · 势大力沉</td><td>Fist of War · Fire Attunement · Crater · Impact Shockwave · Magnified Area · Momentum · Aftershock · Heavy Swing · Heft</td><td>poe2db `/cn/`</td></tr>
+      <tr><td>元素军械 II · 元素穿透 · 怒火锤炼 II · 愤怒战吼 · 冷酷 · 冷却回复 II · 虹吸印记 I · 精准 I</td><td>Elemental Armament II · Elemental Penetration · Rageforged II · Raging Cry · Tireless · Cooldown Recovery II · Mark of Siphoning I · Precision I</td><td>poe2db `/cn/`</td></tr>
+      <tr><td>乌崔德的出走（血统）· 欧罗什，堕落之源</td><td>Uhtred's Exodus · Olroth, Origin of the Fall</td><td>poe2db `/cn/`</td></tr>
+      <tr><td>加速 · 磨砺之刃（涂油：内疚 + 憎恶 + 愤怒）</td><td>Acceleration · Honed Blade (Guilt + Disgust + Ire)</td><td>poe2db `/cn/`</td></tr>
+      <tr><td>伐采巨棍 · 镶钉巨棍 · 神殿巨锤 · 蛇纹大锤 · 沉重大锤 · 伟岸巨锤 · 庞然大锤</td><td>Felled Greatclub · Studded Greatclub · Temple Maul · Snakewood Greathammer · Heavy Greathammer · Giant Maul · Massive Greathammer</td><td>poe2db `/cn/`</td></tr>
+      <tr><td>典范巨盔 · 华丽战铠 · 瓦尔护手 · 堡垒胫甲 · 翠玉项链 · 紫晶戒指 · 嵌板腰带</td><td>Paragon Greathelm · Ornate Plate · Vaal Mitts · Bulwark Greaves · Jade Amulet · Amethyst Ring · Plate Belt</td><td>poe2db `/cn/`</td></tr>
+      <tr><td>为了乌托邦 · 真银咒符 · 融冰咒符 · 高级钢铁符文 · 塔卡提的灵核</td><td>For Utopia · Silver Charm · Thawing Charm · Greater Iron Rune · Soul Core of Tacati</td><td>poe2db `/cn/`</td></tr>
+      <tr><td>卑劣之击 · 爪锤 · 破防重击</td><td>Honourless (`node-48014`) · Clawed Hammer (`node-1466`) · Breaking Blows (`node-39347`)</td><td><span class="chip tmp">暂译</span></td></tr>
+      <tr><td>Conquerors of Wraeclast（1.0 赛季名）</td><td>Conquerors of Wraeclast</td><td><span class="chip tmp">保留英文</span></td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- ============ 14 ============ -->
+<section id="s14">
+  <h2><span class="no">14</span>数据核验</h2>
+  <h3>已核实 <span class="chip ok">已核实</span></h3>
+  <ul>
+    <li><b>原站 1.0 数据</b>：2026-12-26 直接在浏览器读取 Mobalytics `1.0 CoW` 实时页面（最后更新 2026-12-25），逐档核验了 Act 1、Act 2、Act 3、Act 4+、Early Endgame 五个变体的宝石配置、宝石需求、精魂预算、主树核心大点优先级、升华优先级、武器悬浮框与 Early Endgame 全部 11 件装备悬浮框。</li>
+    <li><b>poe2db `/cn/` 核验</b>：2026-12-26 实时访问 `poe2db.tw/cn/` 核验了乌崔德的出走（需求 65 / DropLevel 52 / 欧罗什掉落）、紧急时刻（等阶 8 / 30 精魂）、元素穿透（30% 穿透）、怒火锤炼 II（等阶 5）、沉重挥舞（等阶 4）、巨狼猛扑（等阶 3 / 需魔符）、虹吸印记 I、火焰协调、陨坑（等阶 2 / 16 级）、磨砺之刃（涂油配方与属性）、溢出几率定义，以及全部 8 把双手锤与 3 件核心防具底材。</li>
+  </ul>
+  <h3>原站自相矛盾之处 <span class="chip bad">矛盾</span></h3>
+  <ol>
+    <li><b>Act 1–4+ 防具占位</b>：前四档防具栏混入 61 级荣耀战铠与 75 级瓦尔护手/胫甲，与正文“战役别管防具”矛盾；本页仅取武器栏。</li>
+    <li><b>项链涂油不一致</b>：1.0 `Early Endgame` 装备悬浮框涂的是<b>加速（Acceleration）</b>，而 1.0 正文与 `Endgame` 推荐涂<b>磨砺之刃（Honed Blade）</b>，两者均已如实标出。</li>
+    <li><b>极少数超档词缀</b>：`Early Endgame` 瓦尔护手稀有度写 19–21%、翠玉项链生命写 160–179、紫晶戒偷取写 8–8.9%、右戒全抗写 17–18%，高于 poe2db 常规档位上限；交易时请按表中说明适当放宽下限。</li>
+    <li><b>正文提及完美一击但宝石表未列</b>：Act 1 宝石说明提到完美一击打首领很强，但 Act 1 宝石栏位里并没有它。</li>
+  </ol>
+  <h3>未获取 / 暂译 / 推算项 <span class="chip tmp">边界说明</span></h3>
+  <ul>
+    <li><b>原始 JSON 与精确重合率</b>：因浏览器沙箱限制无法执行 `page.evaluate` 读取 `window.__PRELOADED_STATE__`，故未导出原始 `selectedSlugs` 数组、精确重合百分比与交易站直链 JSON；但 5 档核心大点清单呈严格增量叠加（5 → 10 → 13 → 22 → 27），确认主树无需洗点。</li>
+    <li><b>暂译条目（3 个）</b>：1.0 新增的 3 个天赋大点 `Honourless`（卑劣之击）、`Clawed Hammer`（爪锤）、`Breaking Blows`（破防重击）已核实英文原效果与节点编号，中文名暂译。</li>
+    <li><b>推算项</b>：④ 档 65 级进图防具与过渡武器为结合 ⑤ 词缀模板与 poe2db 物品等级推算；生命与护甲目标面板原站未给（PoB 链接为 `pobb.in/9zqaQAjARnQu`）。</li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>数据截至 2026-12-26 · 原作者 Path of Evening（Mobalytics · 1.0 CoW）· 中文以 poe2db.tw `/cn/` 口径为准 · 原始摘录见同目录 <code>_source.json</code>。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  var labels = {system:'主题：跟随系统', light:'主题：浅色', dark:'主题：深色'};
+  function apply(mode){
+    if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); else root.removeAttribute('data-theme');
+    if (btn) btn.textContent = labels[mode] || labels.system;
+  }
+  var mode = 'system';
+  try { mode = localStorage.getItem('poe2cn-theme') || 'system'; } catch (e) {}
+  apply(mode);
+  if (btn) btn.addEventListener('click', function(){
+    mode = mode === 'system' ? 'light' : mode === 'light' ? 'dark' : 'system';
+    apply(mode);
+    try { localStorage.setItem('poe2cn-theme', mode); } catch (e) {}
+  });
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      var pre = document.getElementById(b.getAttribute('data-for'));
+      if (!pre) return;
+      var text = pre.textContent;
+      function done(ok){ var t = b.textContent; b.textContent = ok ? '已复制' : '已选中，按 Ctrl+C'; setTimeout(function(){ b.textContent = t; }, 1600); }
+      function selectIt(){ var r = document.createRange(); r.selectNodeContents(pre); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); done(false); }
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){ done(true); }, selectIt); else selectIt();
+    });
+  });
+})();
+</script>
+</body>
+</html>

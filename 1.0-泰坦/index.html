@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1.0 泰坦 · 变体索引</title>
+<meta name="description" content="流亡黯道 2 · 1.0 Conquerors of Wraeclast · 战士「泰坦」跃击七伤破开荒与猛击余震构筑（Path of Evening「Slam Titan」）的 6 个原站变体一览、五合一合成阶段对应、门槛时间线与逐档差异总表。">
+<style>
+:root{
+  --ground:#F4F1EA; --surface:#FFFFFF; --surface-2:#ECE6DA; --ink:#1F1B16; --ink-2:#433B31; --muted:#675E52; --line:#D9D0C0;
+  --accent:#955810; --accent-soft:#F5E6CF; --brass:#46607C; --brass-soft:#E1E8EF;
+  --ember:#A8321E; --ember-soft:#F7E0D9; --ok:#2E6E45; --ok-soft:#DCEEE2;
+  --serif:"Noto Serif SC","Source Han Serif SC","Source Han Serif CN","Songti SC","STSong","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Source Han Sans SC","Noto Sans CJK SC",system-ui,sans-serif;
+  --mono:"Cascadia Mono","JetBrains Mono","SF Mono",Consolas,"Microsoft YaHei Mono",ui-monospace,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --ground:#15130F; --surface:#1D1A15; --surface-2:#27231C; --ink:#EEE7DB; --ink-2:#D3C9B8; --muted:#A69B88; --line:#3A342B;
+    --accent:#E3A457; --accent-soft:#3A2A15; --brass:#9FB5CE; --brass-soft:#212A35;
+    --ember:#F08C74; --ember-soft:#3D1F18; --ok:#74C293; --ok-soft:#173022;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#15130F; --surface:#1D1A15; --surface-2:#27231C; --ink:#EEE7DB; --ink-2:#D3C9B8; --muted:#A69B88; --line:#3A342B;
+  --accent:#E3A457; --accent-soft:#3A2A15; --brass:#9FB5CE; --brass-soft:#212A35;
+  --ember:#F08C74; --ember-soft:#3D1F18; --ok:#74C293; --ok-soft:#173022;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.75 var(--sans);padding-inline:16px;padding-block:0 72px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.page{max-width:1200px;margin:0 auto}
+.hero{padding-block:36px 26px;border-bottom:1px solid var(--line);display:grid;gap:18px}
+.crumbs{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.crumbs a{color:var(--muted)}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--brass);text-transform:uppercase}
+.title-row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.coin{width:52px;height:52px;flex:none}
+h1{font-family:var(--serif);font-weight:700;font-size:clamp(1.9rem,4.4vw,2.8rem);line-height:1.15;margin:0;text-wrap:balance}
+h1 .en{display:block;font-family:var(--sans);font-weight:400;font-size:.42em;letter-spacing:.02em;color:var(--muted);margin-top:6px}
+.lede{font-size:1.02rem;color:var(--ink-2);max-width:74ch;margin:0}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:0}
+.facts div{background:var(--surface);padding:10px 14px}
+.facts dt{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.facts dd{margin:2px 0 0;font-weight:600;font-variant-numeric:tabular-nums}
+.theme-btn{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink-2);border-radius:999px;padding:3px 12px;cursor:pointer}
+section{padding-block:34px 10px;border-bottom:1px solid var(--line)}
+h2{font-family:var(--serif);font-size:1.5rem;line-height:1.3;margin:0 0 14px;text-wrap:balance}
+p{margin:0 0 12px;max-width:74ch}
+ul{margin:0 0 12px;padding-left:1.4em;max-width:76ch}
+li{margin:3px 0}
+.en{color:var(--muted);font-size:.86em;font-weight:400}
+.small{font-size:13px;color:var(--muted)}
+code{font-family:var(--mono);font-size:.88em;overflow-wrap:anywhere}
+.chip{display:inline-block;font-size:11.5px;line-height:1.5;padding:0 7px;border-radius:999px;white-space:nowrap;vertical-align:1px;font-weight:600}
+.chip.ok{background:var(--ok-soft);color:var(--ok)}
+.chip.na{background:var(--surface-2);color:var(--muted)}
+.chip.bad{background:var(--ember-soft);color:var(--ember)}
+.chip.tmp{background:var(--brass-soft);color:var(--brass)}
+.scroll{overflow-x:auto;margin:12px 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.55}
+th,td{text-align:left;vertical-align:top;padding:8px 12px;border-bottom:1px solid var(--line)}
+tr:last-child td,tr:last-child th{border-bottom:0}
+thead th{font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.04em;background:var(--surface-2);white-space:nowrap}
+tbody th{font-weight:600;white-space:nowrap;background:var(--surface-2);font-size:13px}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .en{display:block}
+tr.here td{background:var(--accent-soft)}
+@media (max-width:700px){.scroll > table{min-width:640px}}
+.stages{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:14px 0;padding:0;list-style:none}
+.stages li{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:grid;gap:4px;align-content:start}
+.stages .n{font-size:12px;color:var(--brass);letter-spacing:.06em;font-family:var(--mono)}
+.stages b{font-family:var(--serif);font-size:1.08rem}
+.stages span.d{font-size:13px;color:var(--ink-2);line-height:1.6}
+.timeline{list-style:none;padding:0;margin:14px 0;display:grid;gap:0;max-width:820px}
+.timeline li{display:grid;grid-template-columns:5.5em 1fr;gap:14px;padding:9px 0;border-bottom:1px dashed var(--line);margin:0}
+.timeline li:last-child{border-bottom:0}
+.timeline .lv{font-family:var(--mono);font-weight:600;color:var(--brass);font-variant-numeric:tabular-nums;text-align:right}
+.cta{display:inline-block;font-weight:600;border:1px solid var(--accent);border-radius:999px;padding:5px 18px;text-decoration:none}
+.cta:hover{background:var(--accent-soft)}
+.callout{border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:14px 16px;margin:14px 0}
+.callout.key{background:var(--accent-soft);border-color:transparent}
+.callout .lab{display:block;font-size:12px;font-weight:700;letter-spacing:.06em;margin-bottom:4px;color:var(--accent)}
+footer{padding-block:28px 0;font-size:12.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="page">
+
+<header class="hero">
+  <div class="crumbs">
+    <a href="../index.html">全部构筑</a><span aria-hidden="true">/</span><span>1.0 泰坦</span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换浅色/深色">主题：跟随系统</button>
+  </div>
+  <div class="eyebrow">PoE2 1.0 · Conquerors of Wraeclast 赛季 · 战士 Warrior · 泰坦 Titan</div>
+  <div class="title-row">
+    <svg class="coin" viewBox="0 0 52 52" aria-hidden="true">
+      <circle cx="26" cy="26" r="24" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
+      <circle cx="26" cy="26" r="18.5" fill="none" stroke="var(--accent)" stroke-width=".8" stroke-dasharray="1.5 2.5"/>
+      <rect x="15" y="13" width="22" height="9" rx="2" fill="var(--brass-soft)" stroke="var(--brass)" stroke-width="1.6"/>
+      <path d="M26 22v12" stroke="var(--brass)" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M12 38l6-3 4 3 4-4 4 4 4-3 6 3" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h1>泰坦 · 跃击七伤破开荒 × 溢出余震猛击<span class="en">1.0 CoW · Path of Evening “Slam Titan (Leveling &amp; Endgame)”</span></h1>
+  </div>
+  <p class="lede">原作者 Path of Evening 的 1.0 泰坦开荒到终局构筑：第 1 幕轰动猛击接七伤破，第 2 幕切入<b>跃击 + 陨坑 + 七伤破</b>核心清图连招，第 3–6 幕引入奔踏、锻造之锤与诸天之锤同时全程保留跃击与七伤破；1.0 删除重晕破甲后全面改堆<b>溢出余震（Surpassing Aftershock，可超 200% 必震两次）</b>，并用紧急时刻替换装甲回收。本目录按需求只合成前 5 档（Act 1 → Early Endgame）为五合一单页攻略，不含大后期高投入档。</p>
+  <dl class="facts">
+    <div><dt>补丁</dt><dd>1.0 CoW</dd></div>
+    <div><dt>作者</dt><dd>Path of Evening</dd></div>
+    <div><dt>变体</dt><dd>选 5 / 6 个 · 五合一单页</dd></div>
+    <div><dt>原站更新</dt><dd>2026-12-25</dd></div>
+    <div><dt>本页抓取</dt><dd>2026-12-26</dd></div>
+  </dl>
+  <p class="small">原站：<a href="https://mobalytics.gg/poe-2/builds/slam-warrior-leveling-build" target="_blank" rel="noopener">Mobalytics</a> · 标签：Starter / Speed Leveling / End Game / 1.0 CoW / Creator · 1.1K 收藏 · 45 条评论 · PoB <a href="https://pobb.in/9zqaQAjARnQu" target="_blank" rel="noopener">pobb.in/9zqaQAjARnQu</a> · 过滤器 <a href="https://www.filterblade.xyz/Profile?name=Llarold&amp;game=Poe2" target="_blank" rel="noopener">FilterBlade · Llarold</a>（评论区反馈 1.0 暂失效）</p>
+</header>
+
+<main>
+
+<section id="synthesis">
+  <h2>合成五阶段（剧情开荒 → 终局初期）</h2>
+  <p>把原站 <code>Act 1</code>、<code>Act 2</code>、<code>Act 3</code>、<code>Act 4+</code>、<code>Early Endgame</code> 五个变体合成一条完整路线，重点照顾 1–6 幕剧情手感与顺滑过渡，不塞高造价大后期内容。所有配置、逐件词缀、四层简中搜索正则与数据核验都在合成页。</p>
+  <ol class="stages">
+    <li><span class="n">第 1 阶段 · Act 1</span><b>轰动猛击 + 七伤破</b><span class="d">约 1–16 级。轰动猛击第一段打晕眩准备，秒接七伤破炸屏；巨狼猛扑赶路；震地磨首领。</span></li>
+    <li><span class="n">第 2 阶段 · Act 2</span><b>跃击 + 七伤破成型</b><span class="d">约 16–28 级。跃击 + 陨坑替掉轰动猛击，边跳边炸；锻造之锤打首领；1 升华点裂地之灵（35% 溢出余震）。</span></li>
+    <li><span class="n">第 3 阶段 · Act 3</span><b>奔踏接管 · 保留跃击</b><span class="d">约 28–45 级。奔踏（41 级）上线清图，跃击留作翻地形、七伤破继续补炸；2 升华洗掉裂地之灵换雄伟英姿。</span></li>
+    <li><span class="n">第 4 阶段 · Act 4+</span><b>诸天之锤 + 祭血术</b><span class="d">约 45–75 级（第 4–6 幕 → 进图）。52 级诸天之锤、紧急时刻（90 精魂）、祭血术；3 升华补回裂地之灵；65 级底材进图。</span></li>
+    <li><span class="n">第 5 阶段 · Early Endgame</span><b>终局初期成型</b><span class="d">约 75–90 级。4 升华先祖神威 + 全猛击换战争铁拳 III；大地震击上线，卸下七伤破与巨狼猛扑；77 级庞然大锤（163 力）。</span></li>
+  </ol>
+  <p><a class="cta" href="合成五阶段.html">打开 合成五阶段.html</a></p>
+</section>
+
+<section id="v10-diff">
+  <h2>1.0 相对 0.5.5 的核心变化</h2>
+  <div class="callout key"><span class="lab">12 月 23 日原站 1.0 更新要点</span>
+    <ul>
+      <li><b>删除碎裂痛击破甲路线</b>：1.0 重做「碎裂痛击（Shattering Blow）」，重度晕眩不再粉碎护甲；构筑全面删掉碎裂痛击、破甲、熔岩者的馈赠与装甲回收，改堆 <b>&gt;200% 溢出余震几率</b>（每满 100% 必多震一次），精魂技能换<b>紧急时刻（Time of Need）</b>周期回血解异常。</li>
+      <li><b>攻速不再影响奔踏</b>：奔踏的快速攻击 II 换成<b>沉重挥舞（Heavy Swing）</b>；锻造之锤的分叉裂缝 II / 火焰穿透 II 换成<b>怒火锤炼 II（Rageforged II）</b>与<b>元素穿透（Elemental Penetration）</b>。</li>
+      <li><b>庞然大锤底材与词缀修正</b>：1.0 庞然大锤基础物理 109–147（0.5.5 为 119–161），原站词缀从不存在的 +5 修正为合法的 <code>+3 所有攻击技能等级</code>；高级钢铁符文需求升至 52 级。</li>
+      <li><b>新增三枚 1.0 天赋大点</b>：Act 4+ 新增 <code>Honourless</code>（暂译：卑劣之击）、<code>Clawed Hammer</code>（暂译：爪锤，+10% 溢出余震）、<code>Breaking Blows</code>（暂译：破防重击）；<code>引导之手</code>提前至 Act 4+，<code>经久不衰</code>提前至 Early Endgame。</li>
+    </ul>
+  </div>
+</section>
+
+<section id="variants">
+  <h2>原站 6 个变体一览</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>变体</th><th>阶段定位</th><th>与上一档的主要差异</th><th>传奇 · 血统</th><th>宝石需求（原站）· 精魂</th><th>主树 / 升华</th><th>卡在哪</th><th>本目录</th></tr></thead>
+    <tbody>
+      <tr class="here"><td><b>Act 1</b></td><td>第 1 幕起步：轰动猛击 + 七伤破，震地，巨狼猛扑</td><td>—</td><td class="n">0 · 0</td><td class="n">力 20 · 敏 0 · 智 10 · 魂 30</td><td class="n">18 / 0</td><td>防具/首饰栏仍为高等级占位，只看物理锤</td><td><a href="合成五阶段.html#st1">合成页 · ①</a> <span class="chip ok">已合成</span></td></tr>
+      <tr class="here"><td><b>Act 2</b></td><td>第 2 幕：<b>跃击 + 陨坑 + 七伤破</b>核心成型，锻造之锤</td><td>新增跃击（7）、锻造之锤（9）；镶钉巨棍（16 级）；1 升华裂地之灵（35% 溢出余震）</td><td class="n">0 · 0</td><td class="n">力 60 · 敏 0 · 智 15 · 魂 30</td><td class="n">39 / 2</td><td>跃击等阶 7、第 1 次试炼（区域 22）</td><td><a href="合成五阶段.html#st2">合成页 · ②</a> <span class="chip ok">已合成</span></td></tr>
+      <tr class="here"><td><b>Act 3</b></td><td>第 3 幕：奔踏清图，保留跃击 + 七伤破</td><td>新增奔踏（11）、压迫气场；神殿巨锤（28 级）；2 升华退裂地之灵换雄伟英姿</td><td class="n">0 · 0</td><td class="n">力 60 · 敏 5 · 智 15 · 魂 60</td><td class="n">56 / 4</td><td>奔踏等阶 11（41 级）、60 精魂</td><td><a href="合成五阶段.html#st3">合成页 · ③</a> <span class="chip ok">已合成</span></td></tr>
+      <tr class="here"><td><b>Act 4+</b></td><td>第 4–6 幕至进图：诸天之锤 + 紧急时刻 + 祭血术，仍留跃击与七伤破</td><td>新增诸天之锤（13）、紧急时刻（14）；蛇纹大锤（45 级）；祭血术 + 溢出余震大点；3 升华补回裂地之灵</td><td class="n">0 · 0</td><td class="n">力 85 · 敏 5 · 智 15 · 魂 90</td><td class="n">88 / 6</td><td>诸天之锤等阶 13（52 级）、90 精魂、区域 60 试炼</td><td><a href="合成五阶段.html#st4">合成页 · ④</a> <span class="chip ok">已合成</span></td></tr>
+      <tr class="here"><td><b>Early Endgame</b></td><td>终局初期：全身稀有护甲 + 庞然大锤 + 大地震击</td><td>4 升华先祖神威 + 全猛击换战争铁拳 III；删七伤破、巨狼猛扑，留跃击；新增乌崔德的出走与为了乌托邦</td><td class="n">1 · 1</td><td class="n">力 115 · 敏 30 · 智 20 · 魂 90</td><td class="n">111 / 8</td><td>区域 80 试炼、庞然大锤 77 级 / <b>163 力</b>、血统需求 65</td><td><a href="合成五阶段.html#st5">合成页 · ⑤</a> <span class="chip ok">已合成</span></td></tr>
+      <tr><td><b>Endgame</b></td><td>高投入大后期</td><td>删跃击与紧急时刻，加先祖战吼、狂暴、神圣降临、泽佛伊的恶名、阿图鲁伊的放血术、80 级底材与 3 珠宝</td><td class="n">3 · 3</td><td class="n">力 135 · 敏 25 · 智 20 · 魂 90</td><td class="n">121 / 8</td><td>终局血统辅助、80 级底材、狂暴掉血需高秒回</td><td><span class="chip na">未纳入</span>（按需略过）</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="gates">
+  <h2>门槛时间线（① → ⑤）</h2>
+  <ul class="timeline">
+    <li><span class="lv">1–15</span><span>伐采巨棍起手：轰动猛击第一段 → 立刻七伤破炸怪群；魔符放巨狼猛扑赶路；震地磨首领。</span></li>
+    <li><span class="lv">16–22</span><span>16 级换镶钉巨棍；拿等阶 7 宝石开<b>跃击 + 陨坑</b>替掉轰动猛击，与七伤破组成 1.0 剧情期最顺手的跳炸循环；区域 22 第 1 次升华拿<b>裂地之灵（35% 溢出余震）</b>。</span></li>
+    <li><span class="lv">28–41</span><span>28 级换神殿巨锤；31 级等阶 9 锻造之锤；38 级第 2 次试炼洗掉裂地之灵换<b>雄伟英姿</b>；41 级等阶 11 <b>奔踏</b>接管清图，跃击留着翻地形。</span></li>
+    <li><span class="lv">45–65</span><span>45 级蛇纹大锤；52 级等阶 13 <b>诸天之锤</b>；开<b>紧急时刻</b>凑满 90 精魂并点<b>祭血术</b>；区域 60 第 3 次试炼补回裂地之灵；65 级换 30% 移速鞋与三抗防具进图。</span></li>
+    <li><span class="lv">75–80+</span><span>77 级换<b>庞然大锤（163 力量硬线）</b>；区域 80 第 4 次试炼点<b>先祖神威</b>，随后所有猛击升<b>战争铁拳 III</b>，大地震击上线，卸下七伤破与巨狼猛扑。</span></li>
+  </ul>
+</section>
+
+</main>
+
+<footer>
+  <p>数据截至 2026-12-26 · 原作者 Path of Evening（Mobalytics · 1.0 CoW）· 中文以 poe2db.tw <code>/cn/</code> 口径为准 · 原始摘录见 <code>_source.json</code>。</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var root = document.documentElement, btn = document.getElementById('themeBtn');
+  var labels = {system:'主题：跟随系统', light:'主题：浅色', dark:'主题：深色'};
+  function apply(mode){
+    if (mode === 'light' || mode === 'dark') root.setAttribute('data-theme', mode); else root.removeAttribute('data-theme');
+    if (btn) btn.textContent = labels[mode] || labels.system;
+  }
+  var mode = 'system';
+  try { mode = localStorage.getItem('poe2cn-theme') || 'system'; } catch (e) {}
+  apply(mode);
+  if (btn) btn.addEventListener('click', function(){
+    mode = mode === 'system' ? 'light' : mode === 'light' ? 'dark' : 'system';
+    apply(mode);
+    try { localStorage.setItem('poe2cn-theme', mode); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>

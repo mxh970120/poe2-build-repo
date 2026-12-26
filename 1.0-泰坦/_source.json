@@ -1,0 +1,351 @@
+{
+  "schema": "poe2-build-cn/v1.0-dom-snapshot",
+  "capturedAt": "2026-12-26",
+  "source": {
+    "url": "https://mobalytics.gg/poe-2/builds/slam-warrior-leveling-build",
+    "title": "PoE 2 Slam Titan (Leveling & Endgame)",
+    "author": "Path of Evening",
+    "patch": "1.0",
+    "patchTag": "1.0 CoW",
+    "league": "Conquerors of Wraeclast",
+    "updatedAt": "2026-12-25",
+    "patchNoteUpdate": "2026-12-23",
+    "class": "Warrior",
+    "ascendancy": "Titan",
+    "tags": ["Starter", "Speed Leveling", "End Game", "1.0 CoW", "Creator"],
+    "favorites": "1.1K",
+    "commentsCount": 45,
+    "pobUrl": "https://pobb.in/9zqaQAjARnQu",
+    "lootFilterUrl": "https://www.filterblade.xyz/Profile?name=Llarold&game=Poe2",
+    "extractionMode": "live-hydrated-dom",
+    "notes": "webview sandbox forbids page.evaluate, so raw window.__PRELOADED_STATE__ selectedSlugs arrays and trade query JSONs were not directly dumped; all displayed variant tabs, tooltips, notable priorities, ascendancy priorities, overview text, and comments were extracted directly from live DOM."
+  },
+  "selectedVariants": ["Act 1", "Act 2", "Act 3", "Act 4+", "Early Endgame"],
+  "excludedVariants": ["Endgame"],
+  "patch10Changes": [
+    "Stampede: replaced Rapid Attacks II with Heavy Swing (attack speed no longer affects Stampede).",
+    "Sunder: windup improved, strong for ranged poke and clearing.",
+    "Forge Hammer: swapped Branching Fissures II -> Rageforged II and Fire Penetration II -> Elemental Penetration.",
+    "Shattering Blow redesigned (Armour Break on Heavy Stun removed): dropped Armour Break nodes (Shattering Blow, Breakage, The Molten One's Gift) and Scavenged Plating; stacked >200% Surpassing Aftershock Chance (Earthbreaker 35%, Split the Earth 20%, Behemoth 10%, Clawed Hammer 10%, Impact Force 5%, Aftershock II 35% + tree/quality) and swapped Scavenged Plating -> Time of Need.",
+    "Added Honourless (node-48014), Clawed Hammer (node-1466), Breaking Blows (node-39347); moved Guided Hand into Act 4+ and Made to Last into Early Endgame.",
+    "Massive Greathammer base physical damage updated to 109-147 (Req Lv 77, 163 Str); +3 to Level of all Attack Skills replaces invalid +5."
+  ],
+  "variants": [
+    {
+      "name": "Act 1",
+      "stage": 1,
+      "passiveAllocated": 18,
+      "passiveRemaining": "105/123",
+      "ascendancyCount": 0,
+      "ascendancy": [],
+      "gemRequirements": { "str": 20, "dex": 0, "int": 10 },
+      "spiritBudget": 30,
+      "mainHand": {
+        "name": "Felled Greatclub",
+        "cn": "伐采巨棍",
+        "reqLevel": 1,
+        "reqStr": 0,
+        "phys": "11-15",
+        "speed": 1.2,
+        "mods": ["Adds (6-9) to (11-16) Physical Damage", "(50-64)% increased Physical Damage"]
+      },
+      "skills": [
+        { "active": "Rolling Slam", "cn": "轰动猛击", "level": 1, "supports": ["Fist of War I", "Fire Attunement"] },
+        { "active": "Boneshatter", "cn": "七伤破", "level": 1, "supports": ["Impact Shockwave", "Magnified Area I"] },
+        { "active": "Earthquake", "cn": "震地", "level": 1, "supports": [] },
+        { "active": "Infernal Cry", "cn": "炽焰战吼", "level": 1, "supports": ["Tireless"] },
+        { "active": "Herald of Ash", "cn": "灰烬之捷", "level": 4, "spirit": 30, "supports": [] },
+        { "active": "Pounce", "cn": "巨狼猛扑", "level": 3, "supports": ["Mark of Siphoning I"] }
+      ],
+      "notables": ["Brutal", "Sturdy Metal", "Relentless", "Smash", "Burning Strikes"]
+    },
+    {
+      "name": "Act 2",
+      "variantId": "2bd850f2-ad1a-48c2-bdfb-3fd60f9d59ac",
+      "stage": 2,
+      "passiveAllocated": 39,
+      "passiveRemaining": "84/123",
+      "ascendancyCount": 1,
+      "ascendancy": ["Earthbreaker"],
+      "gemRequirements": { "str": 60, "dex": 0, "int": 15 },
+      "spiritBudget": 30,
+      "mainHand": {
+        "name": "Studded Greatclub",
+        "cn": "镶钉巨棍",
+        "reqLevel": 16,
+        "reqStr": 31,
+        "phys": "28-42",
+        "speed": 1.15,
+        "mods": ["Adds (6-9) to (11-16) Physical Damage", "(50-64)% increased Physical Damage"]
+      },
+      "skills": [
+        { "active": "Leap Slam", "cn": "跃击", "level": 7, "supports": ["Fire Attunement", "Crater", "Fist of War I"] },
+        { "active": "Rolling Slam", "cn": "轰动猛击", "level": 7, "supports": ["Fist of War I", "Fire Attunement"] },
+        { "active": "Boneshatter", "cn": "七伤破", "level": 1, "supports": ["Impact Shockwave", "Magnified Area I"] },
+        { "active": "Infernal Cry", "cn": "炽焰战吼", "level": 1, "supports": ["Raging Cry", "Tireless"] },
+        { "active": "Herald of Ash", "cn": "灰烬之捷", "level": 1, "spirit": 30, "supports": ["Magnified Area I", "Fire Attunement"] },
+        { "active": "Forge Hammer", "cn": "锻造之锤", "level": 9, "supports": ["Fist of War I", "Fire Attunement", "Elemental Armament II"] },
+        { "active": "Pounce", "cn": "巨狼猛扑", "level": 3, "supports": ["Mark of Siphoning I"] }
+      ],
+      "notables": ["Brutal", "Sturdy Metal", "Relentless", "Reverberating Impact", "Smash", "Burning Strikes", "Aftershocks", "Crushing Verdict", "Shockwaves", "Singular Purpose"]
+    },
+    {
+      "name": "Act 3",
+      "variantId": "fe2a2ec5-ec7c-4ccb-95f8-8194a04759a5",
+      "stage": 3,
+      "passiveAllocated": 56,
+      "passiveRemaining": "67/123",
+      "ascendancyCount": 2,
+      "ascendancy": ["Colossal Capacity", "Hulking Form"],
+      "gemRequirements": { "str": 60, "dex": 5, "int": 15 },
+      "spiritBudget": 60,
+      "mainHand": {
+        "name": "Temple Maul",
+        "cn": "神殿巨锤",
+        "reqLevel": 28,
+        "reqStr": 52,
+        "phys": "32-66",
+        "speed": 1.2,
+        "mods": ["Adds (6-9) to (11-16) Physical Damage", "(50-64)% increased Physical Damage"]
+      },
+      "skills": [
+        { "active": "Stampede", "cn": "奔踏", "level": 11, "supports": ["Fist of War II", "Momentum", "Aftershock I"] },
+        { "active": "Leap Slam", "cn": "跃击", "level": 7, "supports": ["Fire Attunement", "Crater", "Fist of War II"] },
+        { "active": "Boneshatter", "cn": "七伤破", "level": 9, "supports": ["Impact Shockwave", "Magnified Area II"] },
+        { "active": "Forge Hammer", "cn": "锻造之锤", "level": 9, "supports": ["Fist of War II", "Fire Attunement", "Elemental Armament II"] },
+        { "active": "Infernal Cry", "cn": "炽焰战吼", "level": 9, "supports": ["Raging Cry", "Tireless"] },
+        { "active": "Herald of Ash", "cn": "灰烬之捷", "level": 1, "spirit": 30, "supports": ["Magnified Area II", "Fire Attunement"] },
+        { "active": "Overwhelming Presence", "cn": "压迫气场", "level": 1, "spirit": 30, "supports": [] },
+        { "active": "Pounce", "cn": "巨狼猛扑", "level": 3, "supports": ["Mark of Siphoning I"] }
+      ],
+      "notables": ["Brutal", "Sturdy Metal", "Relentless", "Reverberating Impact", "Smash", "Burning Strikes", "Aftershocks", "Split the Earth", "Skullcrusher", "Crushing Verdict", "Polished Iron", "Shockwaves", "Singular Purpose"]
+    },
+    {
+      "name": "Act 4+",
+      "variantId": "45039538-c908-4859-867c-04931bba4cdb",
+      "stage": 4,
+      "passiveAllocated": 88,
+      "passiveRemaining": "35/123",
+      "ascendancyCount": 3,
+      "ascendancy": ["Earthbreaker", "Colossal Capacity", "Hulking Form"],
+      "gemRequirements": { "str": 85, "dex": 5, "int": 15 },
+      "spiritBudget": 90,
+      "mainHand": {
+        "name": "Snakewood Greathammer",
+        "cn": "蛇纹大锤",
+        "reqLevel": 45,
+        "reqStr": 80,
+        "phys": "57-105",
+        "speed": 1.05,
+        "implicit": "Causes (20-40)% increased Stun Buildup",
+        "mods": ["Adds (10-16) to (18-28) Physical Damage", "(85-109)% increased Physical Damage"]
+      },
+      "skills": [
+        { "active": "Stampede", "cn": "奔踏", "level": 11, "supports": ["Fist of War II", "Heavy Swing", "Aftershock II"] },
+        { "active": "Boneshatter", "cn": "七伤破", "level": 1, "supports": ["Impact Shockwave", "Magnified Area I"] },
+        { "active": "Forge Hammer", "cn": "锻造之锤", "level": 9, "supports": ["Fist of War II", "Fire Attunement", "Elemental Armament II"] },
+        { "active": "Leap Slam", "cn": "跃击", "level": 7, "supports": ["Fire Attunement", "Crater", "Fist of War II"] },
+        { "active": "Infernal Cry", "cn": "炽焰战吼", "level": 11, "supports": ["Raging Cry", "Tireless"] },
+        { "active": "Hammer of the Gods", "cn": "诸天之锤", "level": 13, "supports": ["Heavy Swing", "Aftershock II", "Heft", "Fist of War II"] },
+        { "active": "Herald of Ash", "cn": "灰烬之捷", "level": 4, "spirit": 30, "supports": ["Magnified Area II", "Fire Attunement"] },
+        { "active": "Overwhelming Presence", "cn": "压迫气场", "level": 1, "spirit": 30, "supports": [] },
+        { "active": "Time of Need", "cn": "紧急时刻", "level": 14, "spirit": 30, "supports": ["Cooldown Recovery II"] },
+        { "active": "Pounce", "cn": "巨狼猛扑", "level": 3, "supports": ["Mark of Siphoning I"] }
+      ],
+      "notables": ["Brutal", "Sturdy Metal", "Relentless", "Reverberating Impact", "Smash", "Burning Strikes", "Aftershocks", "Guided Hand", "Split the Earth", "Skullcrusher", "Crushing Verdict", "Prism Guard", "Blood Magic", "Impact Force", "Impact Area", "Behemoth", "Honourless", "Clawed Hammer", "Breaking Blows", "Polished Iron", "Shockwaves", "Singular Purpose"]
+    },
+    {
+      "name": "Early Endgame",
+      "variantId": "406e63a3-719e-4677-bd72-fb1b240b648c",
+      "stage": 5,
+      "passiveAllocated": 111,
+      "passiveRemaining": "12/123",
+      "ascendancyCount": 4,
+      "ascendancy": ["Earthbreaker", "Ancestral Empowerment", "Colossal Capacity", "Hulking Form"],
+      "gemRequirements": { "str": 115, "dex": 30, "int": 20 },
+      "spiritBudget": 90,
+      "skills": [
+        { "active": "Stampede", "cn": "奔踏", "level": 20, "supports": ["Fist of War III", "Heavy Swing", "Aftershock II", "Momentum"] },
+        { "active": "Forge Hammer", "cn": "锻造之锤", "level": 20, "supports": ["Fist of War III", "Fire Attunement", "Elemental Armament II", "Elemental Penetration", "Rageforged II"] },
+        { "active": "Hammer of the Gods", "cn": "诸天之锤", "level": 20, "supports": ["Fist of War III", "Heavy Swing", "Heft", "Aftershock II", "Rageforged II"] },
+        { "active": "Sunder", "cn": "大地震击", "level": 20, "supports": ["Fist of War III", "Rapid Attacks II", "Aftershock II", "Heft", "Heavy Swing"] },
+        { "active": "Infernal Cry", "cn": "炽焰战吼", "level": 19, "supports": ["Raging Cry", "Tireless", "Cooldown Recovery II", "Magnified Area I"] },
+        { "active": "Herald of Ash", "cn": "灰烬之捷", "level": 19, "spirit": 30, "supports": ["Magnified Area II", "Fire Attunement", "Elemental Armament II"] },
+        { "active": "Overwhelming Presence", "cn": "压迫气场", "level": 19, "spirit": 30, "supports": ["Uhtred's Exodus"] },
+        { "active": "Time of Need", "cn": "紧急时刻", "level": 14, "spirit": 30, "supports": ["Precision I", "Cooldown Recovery II"] },
+        { "active": "Leap Slam", "cn": "跃击", "level": 19, "supports": ["Fist of War III", "Rapid Attacks II", "Aftershock II", "Magnified Area I"] }
+      ],
+      "notables": ["Brutal", "Sturdy Metal", "Relentless", "Reverberating Impact", "Smash", "Burning Strikes", "Aftershocks", "Battle Trance", "Tempered Defences", "Guided Hand", "Channelled Heritage", "Heavy Armour", "Made to Last", "Split the Earth", "Skullcrusher", "Blood Magic", "Prism Guard", "Behemoth", "Impact Force", "Impact Area", "Crushing Verdict", "Honourless", "Clawed Hammer", "Breaking Blows", "Polished Iron", "Shockwaves", "Singular Purpose"],
+      "equipment": {
+        "mainHand": {
+          "base": "Massive Greathammer",
+          "cn": "庞然大锤",
+          "ilvl": 82,
+          "reqLevel": 77,
+          "reqStr": 163,
+          "runes": ["Greater Iron Rune", "Greater Iron Rune"],
+          "mods": [
+            "Adds (26-39) to (44-66) Physical Damage",
+            "(110-134)% increased Physical Damage",
+            "(65-74)% increased Physical Damage",
+            "+(150-174) to Accuracy Rating",
+            "+3 to Level of all Attack Skills",
+            "(20-22)% increased Attack Speed",
+            "(23-26)% increased Stun Duration"
+          ]
+        },
+        "helmet": {
+          "base": "Paragon Greathelm",
+          "cn": "典范巨盔",
+          "ilvl": 80,
+          "reqLevel": 75,
+          "reqStr": 107,
+          "runes": ["Greater Iron Rune"],
+          "mods": [
+            "+(120-139) to maximum Life",
+            "+(141-186) to Armour",
+            "(80-91)% increased Armour",
+            "+(38-43)% of Armour also applies to Elemental Damage",
+            "+(31-35)% to Fire Resistance",
+            "(11-14)% increased Rarity of Items found"
+          ]
+        },
+        "body": {
+          "base": "Ornate Plate",
+          "cn": "华丽战铠",
+          "ilvl": 82,
+          "reqLevel": 70,
+          "reqStr": 121,
+          "implicit": "Regenerate (1.5-2.5)% of maximum Life per second",
+          "runes": ["Greater Iron Rune", "Greater Iron Rune"],
+          "mods": [
+            "+(160-179) to maximum Life",
+            "+(268-311) to Armour",
+            "(92-100)% increased Armour",
+            "+(44-50)% of Armour also applies to Elemental Damage",
+            "+(26-30)% to Lightning Resistance",
+            "+(31-33) to Strength"
+          ]
+        },
+        "gloves": {
+          "base": "Vaal Mitts",
+          "cn": "瓦尔护手",
+          "ilvl": 80,
+          "reqLevel": 75,
+          "reqStr": 94,
+          "runes": ["Soul Core of Tacati"],
+          "mods": [
+            "Adds (5-7) to (9-13) Physical Damage to Attacks",
+            "+(160-179) to maximum Life",
+            "(39-44)% increased Armour",
+            "+(38-43)% of Armour also applies to Elemental Damage",
+            "+(36-40)% to Fire Resistance",
+            "(19-21)% increased Rarity of Items found"
+          ]
+        },
+        "boots": {
+          "base": "Bulwark Greaves",
+          "cn": "堡垒胫甲",
+          "ilvl": 66,
+          "reqLevel": 65,
+          "reqStr": 86,
+          "runes": ["Soul Core of Tacati"],
+          "mods": [
+            "+(120-139) to maximum Life",
+            "(80-91)% increased Armour",
+            "30% increased Movement Speed",
+            "+(38-43)% of Armour also applies to Elemental Damage",
+            "+(26-30)% to Cold Resistance",
+            "(11-14)% increased Rarity of Items found"
+          ]
+        },
+        "amulet": {
+          "base": "Jade Amulet",
+          "cn": "翠玉项链",
+          "reqLevel": 8,
+          "anoint": "Acceleration",
+          "overviewAnoint": "Honed Blade",
+          "implicit": "+(10-15) to Dexterity",
+          "mods": [
+            "+(80-89) to maximum Energy Shield",
+            "+(160-179) to maximum Life",
+            "(21-26)% increased Armour",
+            "+3 to Level of all Melee Skills",
+            "+(36-40)% to Lightning Resistance"
+          ]
+        },
+        "leftRing": {
+          "base": "Amethyst Ring",
+          "cn": "紫晶戒指",
+          "reqLevel": 20,
+          "implicit": "+(7-13)% to Chaos Resistance",
+          "mods": [
+            "Adds (13-19) to (27-32) Fire damage to Attacks",
+            "Adds (10-15) to (18-26) Physical Damage to Attacks",
+            "+(100-119) to maximum Life",
+            "+(12-14)% to all Elemental Resistances",
+            "+(31-35)% to Cold Resistance",
+            "Leech (8-8.9)% of Physical Attack Damage as Life"
+          ]
+        },
+        "rightRing": {
+          "base": "Amethyst Ring",
+          "cn": "紫晶戒指",
+          "reqLevel": 20,
+          "implicit": "+(7-13)% to Chaos Resistance",
+          "mods": [
+            "Adds (25-29) to (37-45) Fire damage to Attacks",
+            "Adds (12-19) to (22-32) Physical Damage to Attacks",
+            "+(100-119) to maximum Life",
+            "+(17-18)% to all Elemental Resistances",
+            "+(21-24) to Intelligence",
+            "(15-18)% increased Rarity of Items found"
+          ]
+        },
+        "belt": {
+          "base": "Plate Belt",
+          "cn": "嵌板腰带",
+          "reqLevel": 24,
+          "implicit": "+(140-180) to Armour",
+          "mods": [
+            "Has (1-3) Charm Slots",
+            "(28-33)% increased Charm Effect Duration",
+            "+(160-179) to maximum Life",
+            "+(187-225) to Armour",
+            "+(31-35)% to Cold Resistance",
+            "+(31-35)% to Fire Resistance",
+            "+(31-35)% to Lightning Resistance"
+          ]
+        },
+        "flask1": {
+          "base": "Ultimate Life Flask",
+          "cn": "终极生命药剂",
+          "reqLevel": 60,
+          "mods": ["(56-60)% increased Amount Recovered", "Gains 0.2 Charges per Second"]
+        },
+        "charms": [
+          { "name": "For Utopia", "cn": "为了乌托邦", "base": "Stone Charm", "isUnique": true, "reqLevel": 8 },
+          { "name": "Silver Charm", "cn": "真银咒符", "isUnique": false, "reqLevel": 10, "mods": ["Also grants (85-128) Guard", "(21-23)% reduced Charges per use"] },
+          { "name": "Thawing Charm", "cn": "融冰咒符", "isUnique": false, "reqLevel": 12, "mods": ["(21-25)% increased Duration"] }
+        ],
+        "jewels": []
+      }
+    }
+  ],
+  "poe2dbVerified": {
+    "Uhtred's Exodus": { "cn": "乌崔德的出走", "reqLevel": 65, "dropLevel": 52, "boss": "欧罗什，堕落之源", "effect": "若没有其他辅助宝石，被辅助技能宝石等级 +3" },
+    "Time of Need": { "cn": "紧急时刻", "tier": 8, "spirit": 30, "effect": "周期性祈求祝福回复生命并移除诅咒与元素异常状态" },
+    "Elemental Penetration": { "cn": "元素穿透", "effect": "被辅助技能可以穿透敌人 30% 的元素抗性" },
+    "Rageforged II": { "cn": "怒火锤炼 II", "tier": 5, "effect": "消耗 10 点怒火使伤害总增 35%，30% 几率不移除怒火" },
+    "Heavy Swing": { "cn": "沉重挥舞", "tier": 4, "effect": "近战物理伤害总增 35%，攻击速度总降 10%" },
+    "Pounce": { "cn": "巨狼猛扑", "tier": 3, "reqWeapon": "魔符" },
+    "Mark of Siphoning I": { "cn": "虹吸印记 I", "tier": 1, "effect": "击中被标记敌人偷取 8% 物理攻击击中伤害为魔力" },
+    "Honed Blade": { "cn": "磨砺之刃", "anoint": "内疚 + 憎恶 + 愤怒", "effect": "命中值提高 15%，击中稀有和传奇敌人的伤害提高 50%" },
+    "Surpassing": { "cn": "溢出几率", "effect": "每满 100% 必定触发一次，余数独立判定额外一次" }
+  },
+  "tempTranslations": [
+    { "en": "Honourless", "node": "node-48014", "cnTemp": "卑劣之击" },
+    { "en": "Clawed Hammer", "node": "node-1466", "cnTemp": "爪锤" },
+    { "en": "Breaking Blows", "node": "node-39347", "cnTemp": "破防重击" }
+  ]
+}
